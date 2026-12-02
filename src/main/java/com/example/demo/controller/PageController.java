@@ -9,11 +9,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class PageController {
     @GetMapping("/")
     public String home() {
-        return "test/home";
+        return "general/homepage";
     }
     
     @GetMapping("/admin/dashboard")
     public String adminDash() {
-        return "test/admin-dashboard";
+        return "admin/dashboard";
     }
 }

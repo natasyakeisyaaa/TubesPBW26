@@ -1,6 +1,5 @@
 package com.example.demo.controller;
 
-import com.example.demo.service.AuthService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -13,6 +12,7 @@ import com.example.demo.dto.RegisterForm;
 import com.example.demo.dto.SessionUser;
 import com.example.demo.model.Role;
 import com.example.demo.model.User;
+import com.example.demo.service.AuthService;
 
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -28,19 +28,19 @@ public class AuthController {
     @GetMapping("/signup")
     public String signup(Model model) {
         model.addAttribute("registerForm", new RegisterForm());
-        return "test/signup";
+        return "general/signup";
     }
     
     @PostMapping("/signup")
     public String signup(@Valid @ModelAttribute("registerForm") RegisterForm form, BindingResult res, HttpSession session, Model model) {
-        if (res.hasErrors()) return "test/signup";
+        if (res.hasErrors()) return "general/signup";
 
         try {
             User newUser = authService.register(form.getUsername(), form.getFullName(), form.getPassword(), form.getConfirmPassword());
             saveSession(session, newUser);
         } catch (IllegalArgumentException e) {
             model.addAttribute("error", e.getMessage());
-            return "test/signup";
+            return "general/signup";
         }
 
         return "redirect:/user/dashboard";
@@ -49,12 +49,12 @@ public class AuthController {
     @GetMapping("/login")
     public String login(Model model) {
         model.addAttribute("loginForm", new LoginForm());
-        return "test/login";
+        return "general/login";
     }
     
     @PostMapping("/login")
     public String login(@Valid @ModelAttribute("loginForm") LoginForm form, BindingResult res, HttpSession session, Model model) {
-        if (res.hasErrors()) return "test/login";
+        if (res.hasErrors()) return "general/login";
 
         try {
             User user = authService.login(form.getUsername(), form.getPassword());
@@ -67,7 +67,7 @@ public class AuthController {
             }
         } catch (IllegalArgumentException e) {
             model.addAttribute("error", e.getMessage());
-            return "test/login";
+            return "general/login";
         }
     }
 

@@ -2,12 +2,12 @@
 <html xmlns:th="http://www.thymeleaf.org">
     <head>
         <title>Login</title>
-        <link rel="stylesheet" href="../../static/styles.css">
+        <link rel="stylesheet" th:href="@{/styles.css}">
     </head>
     <body>
         <div id="login" class="auth">
             <span class="logo">
-                <img alt="logo" th:src="@{../../static/assets/content/logo.png}">
+                <img alt="logo" th:src="@{/assets/logo.png}">
                 <p>memorie</p>
                 
             </span> 
@@ -15,11 +15,11 @@
             <form class="input-container" method="post" th:action="@{/login}" th:object="${loginForm}">
                 <div id="input-username">
                     <h3>Username</h3>
-                    <input type="text" placeholder="Isi username anda" th:field="*{username}">
+                    <input type="text" placeholder="Isi username anda" th:field="*{username}" required>
                 </div>
                 <div id="input-password">
                     <h3>Password</h3>
-                    <input type="password" placeholder="Isi password anda" th:field="*{password}">
+                    <input type="password" placeholder="Isi password anda" th:field="*{password}" required>
                 </div>
                 <button id="submit-login" class="auth-btn">Login</button>
             </form> 

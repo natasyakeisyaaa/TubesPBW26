@@ -2,12 +2,12 @@
 <html xmlns:th="http://www.thymeleaf.org">
     <head>
         <title>Sign Up</title>
-        <link rel="stylesheet" href="../../static/styles.css">
+        <link rel="stylesheet" th:href="@{/styles.css}">
     </head>
     <body>
         <div id="signup" class="auth">
             <span class="logo">
-                <img alt="logo" th:src="@{../../static/assets/content/logo.png}">
+                <img alt="logo" th:src="@{/assets/logo.png}">
                 <p>memorie</p>
                 
             </span> 
@@ -15,15 +15,19 @@
             <form class="input-container" method="post" th:action="@{/signup}" th:object="${registerForm}">
                 <div id="input-username">
                     <h3>Username</h3>
-                    <input type="text" placeholder="Isi username anda" th:field="*{username}">
+                    <input type="text" placeholder="Isi username anda" th:field="*{username}" required>
                 </div>
                 <div id="input-fullname">
                     <h3>Full name</h3>
-                    <input type="text" placeholder="Isi username anda" th:field="*{fullname}">
+                    <input type="text" placeholder="Isi username anda" th:field="*{fullName}" required>
                 </div>
                 <div id="input-password">
                     <h3>Password</h3>
-                    <input type="password" placeholder="Isi password anda" th:field="*{password}">
+                    <input type="password" placeholder="Isi password anda" th:field="*{password}" required>
+                </div>
+                <div id="input-confirm-password">
+                    <h3>Konfirmasi Password</h3>
+                    <input type="password" placeholder="Isi kembali password anda" th:field="*{confirmPassword}" required>
                 </div>
                 <button id="submit-signup" class="auth-btn">Sign Up</button>
             </form> 

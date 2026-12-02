@@ -2,17 +2,17 @@
 <html xmlns:th="http://www.thymeleaf.org">
     <head>
         <title>Homepage Memorie</title>
-        <link rel="stylesheet" href="../../static/styles.css">
+        <link rel="stylesheet" th:href="@{/styles.css}">
     </head>
     <body>
        
         <div class="intro">
-            <div class="auth">
+            <div class="auth-homepage">
                 <a th:href="@{/signup}">Sign Up</a>
                 <a th:href="@{/login}">Login</a>
             </div>
             <span class="logo">
-                <img alt="logo" th:src="@{../../static/assets/content/logo.png}">
+                <img alt="logo" th:src="@{/assets/logo.png}">
                 <p>memorie</p>
             </span> 
             <p>Buat memori sebanyak mungkin, simpan, dan bagikan pada seluruh dunia.</p>
@@ -26,7 +26,7 @@
                 <a th:href="@{/signup}">Daftar Sekarang</a>
             </div>
             <div id="gambar-about">
-                <img th:src="@{../../static/assets/content/homepage.jpg}">
+                <img th:src="@{/assets/content/homepage.jpg}">
             </div>
         </div>
 
@@ -34,17 +34,17 @@
             <div id="step1" class="steps">
                 <h2>Abadikan</h2>
                 <p>Simpan momen indahmu dengan 1 jepretan. Kami menerima gambar untuk Anda bagikan. Simple, mudah, cepat.</p>
-                <img th:src="@{../../static/assets/content/abadikan.png}">
+                <img th:src="@{/assets/content/abadikan.png}">
             </div>
             <div id="step2" class="steps">
                 <h2>Ceritakan</h2>
                 <p>Tulis deskripsi momenmu dengan maksimal 120 karakter. Singkat tapi bermakna besar.</p>
-                <img th:src="@{../../static/assets/content/ceritakan.png}">
+                <img th:src="@{/assets/content/ceritakan.png}">
             </div>
             <div id="step3" class="steps">
                 <h2>Bagikan</h2>
                 <p>Berikan tag agar konten Anda lebih mudah dilihat oleh komunitas.</p>
-                <img th:src="@{../../static/assets/content/bagikan.png}">
+                <img th:src="@{/assets/content/bagikan.png}">
             </div>
         </div>
         
