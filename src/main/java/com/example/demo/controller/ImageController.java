@@ -5,7 +5,13 @@ import java.util.List;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.demo.dto.ImageEditForm;
 import com.example.demo.dto.ImageUploadForm;
@@ -18,12 +24,6 @@ import com.example.demo.service.ImageService;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller 
 @RequestMapping("/user")
@@ -34,7 +34,7 @@ public class ImageController {
     @GetMapping("/dashboard")
     public String dashboard(@RequestParam(required = false) String keyword, @RequestParam(required = false) List<Long> tagIds, @RequestParam(defaultValue = "1") int page, Model model) {
         fillGalleryModel(keyword, tagIds, null, page, model);
-        return "test/user-dashboard";
+        return "user/dashboard";
     }
     
     @GetMapping("/gallery")

@@ -28,6 +28,17 @@ body {
         padding: 20px;
         width: 25%;
         margin-bottom: 20px;
+        div.error-box {
+            display: flex;
+            flex-direction: column;
+            .error-msg {
+                color: red;
+                font-size: 10px;
+                margin-top: 10px;
+                margin-bottom: 0;
+            }
+        }
+       
         input {
             border: none;
             background-color: #F5E9E7;

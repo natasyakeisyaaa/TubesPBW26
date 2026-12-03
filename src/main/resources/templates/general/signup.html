@@ -12,14 +12,14 @@
                 
             </span> 
             <p>Sign Up memorie.</p>
-            <form class="input-container" method="post" th:action="@{/signup}" th:object="${registerForm}">
+                <form class="input-container" method="post" th:action="@{/signup}" th:object="${registerForm}">
                 <div id="input-username">
                     <h3>Username</h3>
                     <input type="text" placeholder="Isi username anda" th:field="*{username}" required>
                 </div>
                 <div id="input-fullname">
                     <h3>Full name</h3>
-                    <input type="text" placeholder="Isi username anda" th:field="*{fullName}" required>
+                    <input type="text" placeholder="Isi nama lengkap anda" th:field="*{fullName}" required>
                 </div>
                 <div id="input-password">
                     <h3>Password</h3>
@@ -29,7 +29,14 @@
                     <h3>Konfirmasi Password</h3>
                     <input type="password" placeholder="Isi kembali password anda" th:field="*{confirmPassword}" required>
                 </div>
-                <button id="submit-signup" class="auth-btn">Sign Up</button>
+                <div class="error-box">
+                    <p class="error-msg" th:if="${error}" th:text="${error}"></p><br>
+                    <small class="error-msg" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></small>
+                    <small class="error-msg" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></small>
+                    <small class="error-msg"  th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small>
+                    <small class="error-msg" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></small>
+                </div>
+                <button type="submit" id="submit-signup" class="auth-btn">Sign Up</button>
             </form> 
             <p>Sudah punya akun?</p> <a th:href="@{/login}">Login</a> 
         </div>

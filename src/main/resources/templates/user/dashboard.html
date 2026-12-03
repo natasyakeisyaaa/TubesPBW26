@@ -2,10 +2,10 @@
 <html xmlns:th="http://www.thymeleaf.org">
     <head>
         <title>Dashboard</title>
-        <link rel="stylesheet" href="../../static/styles.css">
+        <link rel="stylesheet" th:href="@{/styles.css}">
     </head>
     <body>
-        <div th:replace="~{/../fragment/navbar :: navbar('jelajahi')}"></div>
+        <div th:replace="~{fragment/navbar :: navbar('jelajahi')}"></div>
         <main>
             <div class="greetings">
                 <h1 th:text="|Halo, ${username}!|">Halo, Wombats!</h1>
@@ -54,6 +54,6 @@
                 </div>
             </div>
         </main>
-            <div th:insert="~{/../fragment/pagination :: pagination}"></div>
+            <div th:insert="~{fragment/pagination :: pagination}"></div>
     </body>
 </html>

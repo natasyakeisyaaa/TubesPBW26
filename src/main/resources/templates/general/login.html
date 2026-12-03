@@ -21,7 +21,12 @@
                     <h3>Password</h3>
                     <input type="password" placeholder="Isi password anda" th:field="*{password}" required>
                 </div>
-                <button id="submit-login" class="auth-btn">Login</button>
+                <div class="error-box">
+                    <p class="error-msg" th:if="${error}" th:text="${error}"></p>
+                    <small class="error-msg" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></small>
+                    <small class="error-msg"  th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small>
+                </div>
+                <button type="submit" id="submit-login" class="auth-btn">Login</button>
             </form> 
             <p>Belum punya akun?</p> <a th:href="@{/signup}">Sign Up</a> 
         </div>
