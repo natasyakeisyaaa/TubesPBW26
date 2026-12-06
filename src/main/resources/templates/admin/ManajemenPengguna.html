@@ -4,45 +4,49 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Manajemen Pengguna</title>
-        <link rel="stylesheet" href="ManajemenPengguna.css">
+        <link rel="stylesheet" th:href="@{/ManajemenPengguna.css}">
     </head>
+
     <body>
         <div class="container">
-           
+            <!-- SIDEBAR -->
             <div class="sidebar">
                 <div class="logo">
-                    <span class="logo-icon">◇</span>
+                    <img th:src="@{/assets/logo.png}" alt="Logo">
                     <span>picture sharing</span>
                 </div>
 
                 <div class="sidebarMenu">
                     <p class="menu-title">ADMIN WORKSPACE</p>
-                    <div class="menuPengguna">
-                        <span>▦</span>
+                    <div class="menuPengguna aktif">
+                        <img th:src="@{/assets/pengguna_krem.png}" alt="Pengguna">
                         <p>Pengguna</p>
                     </div>
 
                     <div class="menuTag">
-                        <span>#</span>
+                        <img th:src="@{/assets/tag_hitam.png}" alt="">
                         <p>Tag & statistik</p>
                     </div>
 
                     <div class="backBtn">
-                        <span>←</span>
+                        <img th:src="@{/assets/panah_kiri.png}" alt="">
                         <p>Kembali ke galeri</p>
                     </div>
+
                 </div>
 
                 <div class="adminInfo">
                     <h4>Administrator</h4>
                     <p>admin@picturesharing.id</p>
                     <div class="logout">
-                        Keluar ↗
+                        Keluar 
                     </div>
                 </div>
             </div>
 
+            <!-- KONTEN UTAMA -->
             <div class="mainContent">
+                <!-- HEADER -->
                 <div class="header">
                     <p class="desc">WORKSPACE / PENGGUNA</p>
                     <h1>Manajemen pengguna</h1>
@@ -51,6 +55,7 @@
                     </p>
                 </div>
 
+                <!-- STATISTIK -->
                 <div class="dataStats">
                     <div class="statCard">
                         <p>Total pengguna</p>
@@ -77,118 +82,224 @@
                     </div>
                 </div>
 
+                <!-- DAFTAR PENGGUNA -->
                 <div class="userContainer">
-
                     <div class="userHeader">
                         <h3>Daftar pengguna</h3>
                         <p>128 pengguna terdaftar</p>
                     </div>
 
+                    <!-- PENCARIAN DAN PENGURUTAN -->
                     <div class="searchBar">
-                        <input type="text" placeholder="⌕ Cari username atau nama lengkap...">
+                        <input
+                            type="text"
+                            placeholder="⌕  Cari username atau nama lengkap..."
+                        >
 
-                        <button class="sortBtn">
-                            Username: A–Z ↕
+                        <button class="sortBtn" type="button">
+                            Username: A-Z
+                            <img th:src="@{/assets/panah_sort.png}" alt="Urutkan">
                         </button>
-                        <button class="sortBtn">
-                            Nama Lengkap: A–Z ↕
+
+                        <button class="sortBtn" type="button">
+                            Nama Lengkap: A-Z
+                            <img th:src="@{/assets/panah_sort.png}" alt="Urutkan">
                         </button>
                     </div>
+
+                    <!-- TABEL -->
                     <div class="table-container">
-
                         <table>
-                            <tr>
-                                <th>Username</th>
-                                <th>Nama lengkap</th>
-                                <th>Memori</th>
-                                <th>Aksi</th>
-                            </tr>
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Nama lengkap</th>
+                                    <th>Memori</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
 
-                            <tr>
-                                <td class="username">@alyarahma</td>
-                                <td>Alya Rahma</td>
-                                <td>7</td>
-                                <td>
-                                    <button class="delete-button">Hapus</button>
-                                </td>
-                            </tr>
+                            <tbody>
+                                <tr>
+                                    <td class="username">@alyarahma</td>
+                                    <td>Alya Rahma</td>
+                                    <td>7</td>
+                                    <td>
+                                        <button
+                                            class="delete-button"
+                                            type="button"
+                                            data-nama="Alya Rahma"
+                                            data-username="@alyarahma"
+                                            data-memori="7"
+                                        >
+                                            Hapus
+                                        </button>
+                                    </td>
+                                </tr>
 
-                            <tr>
-                                <td class="username">@bagasputra</td>
-                                <td>Bagas Putra</td>
-                                <td>6</td>
-                                <td>
-                                    <button class="delete-button">Hapus</button>
-                                </td>
-                            </tr>
+                                <tr>
+                                    <td class="username">@bagasputra</td>
+                                    <td>Bagas Putra</td>
+                                    <td>6</td>
+                                    <td>
+                                        <button
+                                            class="delete-button"
+                                            type="button"
+                                            data-nama="Bagas Putra"
+                                            data-username="@bagasputra"
+                                            data-memori="6"
+                                        >
+                                            Hapus
+                                        </button>
+                                    </td>
+                                </tr>
 
-                            <tr>
-                                <td class="username">@citraayu</td>
-                                <td>Citra Ayu</td>
-                                <td>4</td>
-                                <td>
-                                    <button class="delete-button">Hapus</button>
-                                </td>
-                            </tr>
 
-                            <tr>
-                                <td class="username">@dimassaputra</td>
-                                <td>Dimas Saputra</td>
-                                <td>9</td>
-                                <td>
-                                    <button class="delete-button">Hapus</button>
-                                </td>
-                            </tr>
+                                <tr>
+                                    <td class="username">@citraayu</td>
+                                    <td>Citra Ayu</td>
+                                    <td>4</td>
+                                    <td>
+                                        <button
+                                            class="delete-button"
+                                            type="button"
+                                            data-nama="Citra Ayu"
+                                            data-username="@citraayu"
+                                            data-memori="4"
+                                        >
+                                            Hapus
+                                        </button>
+                                    </td>
+                                </tr>
 
-                            <tr>
-                                <td class="username">@nadiaputri</td>
-                                <td>Nadia Putri</td>
-                                <td>18</td>
-                                <td>
-                                    <button class="delete-button">Hapus</button>
-                                </td>
-                            </tr>
 
-                            <tr>
-                                <td class="username">@rakapratama</td>
-                                <td>Raka Pratama</td>
-                                <td>12</td>
-                                <td>
-                                    <button class="delete-button">Hapus</button>
-                                </td>
-                            </tr>
+                                <tr>
+                                    <td class="username">@dimassaputra</td>
+                                    <td>Dimas Saputra</td>
+                                    <td>9</td>
+                                    <td>
+                                        <button
+                                            class="delete-button"
+                                            type="button"
+                                            data-nama="Dimas Saputra"
+                                            data-username="@dimassaputra"
+                                            data-memori="9"
+                                        >
+                                            Hapus
+                                        </button>
+                                    </td>
+                                </tr>
+
+
+                                <tr>
+                                    <td class="username">@nadiaputri</td>
+                                    <td>Nadia Putri</td>
+                                    <td>18</td>
+                                    <td>
+                                        <button
+                                            class="delete-button"
+                                            type="button"
+                                            data-nama="Nadia Putri"
+                                            data-username="@nadiaputri"
+                                            data-memori="18"
+                                        >
+                                            Hapus
+                                        </button>
+                                    </td>
+                                </tr>
+
+
+                                <tr>
+                                    <td class="username">@rakapratama</td>
+                                    <td>Raka Pratama</td>
+                                    <td>12</td>
+                                    <td>
+                                        <button
+                                            class="delete-button"
+                                            type="button"
+                                            data-nama="Raka Pratama"
+                                            data-username="@rakapratama"
+                                            data-memori="12"
+                                        >
+                                            Hapus
+                                        </button>
+                                    </td>
+                                </tr>
+
+                            </tbody>
 
                         </table>
 
                     </div>
 
+                    <!-- PAGINATION -->
                     <div class="pagination">
                         <p>1–6 dari 128 pengguna</p>
                         <div class="pageBtn">
-                            <button>←</button>
-                            <button class="current-page">1</button>
-                            <button>2</button>
-                            <button>3</button>
-                            <button>...</button>
-                            <button>→</button>
+                            <button type="button">←</button>
+                            <button class="current-page" type="button">
+                                1
+                            </button>
+                            <button type="button">2</button>
+                            <button type="button">3</button>
+                            <button type="button">...</button>
+                            <button type="button">→</button>
                         </div>
                     </div>
                 </div>
 
+                <!-- PERINGATAN PENGHAPUSAN -->
                 <div class="hapusContainer">
-
                     <h4>
                         Menghapus pengguna juga menghapus semua memorinya
                     </h4>
-
                     <p>
                         Penghapusan bersifat permanen. Periksa username dan
                         jumlah memori sebelum melanjutkan.
                     </p>
-
                     <span>
                         Setiap penghapusan memerlukan konfirmasi.
                     </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- POP-UP KONFIRMASI HAPUS -->
+        <div class="popupHapus" id="popupHapus">
+            <div class="isiPopup">
+                <div class="headerPopup">
+                    <p>KONFIRMASI PENGHAPUSAN</p>
+                    <button id="tutupPopup" type="button">×</button>
+                </div>
+
+                <h2>
+                    Hapus <span id="namaPengguna">Raka Pratama</span>?
+                </h2>
+
+                <p class="deskripsiPopup">
+                    Pengguna <span id="usernamePengguna">@rakapratama</span>
+                    akan dihapus permanen.
+                </p>
+
+                <div class="infoPenghapusan">
+                    <h3>
+                        <span id="jumlahMemori">12</span> memori juga akan terhapus
+                    </h3>
+
+                    <p>
+                        Semua memori milik pengguna ini akan ikut dihapus.
+                        Tindakan ini tidak dapat dibatalkan.
+                    </p>
+                </div>
+
+                <div class="tombolPopup">
+                    <button id="batalPopup" type="button">
+                        Batal
+                    </button>
+
+                    <button id="konfirmasiPopup" type="button">
+                        Hapus pengguna
+                    </button>
                 </div>
             </div>
         </div>

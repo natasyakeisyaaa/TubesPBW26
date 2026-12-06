@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Manajemen Tag</title>
+        <link rel="stylesheet" th:href="@{/css/ManajemenTag.css}">
+    </head>
+
+    <body>
+        <div class="container">
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <a class="logo" th:href="@{/admin/dashboard}">
+                    <img th:src="@{/assets/logo.png}" alt="Logo">
+                    <span>picture sharing</span>
+                </a>
+
+                <div class="sidebarMenu">
+                    <p class="menu-title">ADMIN WORKSPACE</p>
+                    <a class="menuPengguna" th:href="@{/admin/pengguna}">
+                        <img th:src="@{/assets/pengguna_hitam.png}" alt="">
+                        <span>Pengguna</span>
+                    </a>
+                    <a class="menuTag aktif" th:href="@{/admin/tag}">
+                        <img th:src="@{/assets/tag_krem.png}" alt="">
+                        <span>Tag &amp; statistik</span>
+                    </a>
+                    <a class="backBtn" th:href="@{/}">
+                        <img th:src="@{/assets/panah_kiri.png}" alt="">
+                        <span>Kembali ke galeri</span>
+                    </a>
+                </div>
+
+                <div class="adminInfo">
+                    <h4>Administrator</h4>
+                    <p>admin@picturesharing.id</p>
+                    <form th:action="@{/logout}" method="post">
+                        <button class="logout" type="submit">Keluar</button>
+                    </form>
+                </div>
+            </aside>
+
+            <!-- KONTEN UTAMA -->
+            <main class="mainContent">
+                <header class="header">
+                    <p class="desc">WORKSPACE / TAG &amp; STATISTIK</p>
+                    <h1>Tag &amp; statistik</h1>
+                    <p class="headerDescription">
+                        Kelola topik dan lihat apa yang menginspirasi komunitas.
+                    </p>
+                </header>
+
+                <!-- GRAFIK DAN HIGHLIGHT -->
+                <section class="tagOverview">
+                    <div class="chartCard">
+                        <h3>Tag paling banyak digunakan</h3>
+                        <p>Jumlah memori per tag · seluruh waktu</p>
+                        <div class="chart">
+                            <div class="chartItem">
+                                <strong>48</strong>
+                                <div class="bar barOlive" style="height: 125px;"></div>
+                                <span>sunset</span>
+                            </div>
+
+                            <div class="chartItem">
+                                <strong>36</strong>
+                                <div class="bar barBlue" style="height: 94px;"></div>
+                                <span>nature</span>
+                            </div>
+
+                            <div class="chartItem">
+                                <strong>28</strong>
+                                <div class="bar barPink" style="height: 73px;"></div>
+                                <span>vacation</span>
+                            </div>
+
+                            <div class="chartItem">
+                                <strong>24</strong>
+                                <div class="bar barBlue" style="height: 63px;"></div>
+                                <span>travel</span>
+                            </div>
+
+                            <div class="chartItem">
+                                <strong>18</strong>
+                                <div class="bar barPink" style="height: 47px;"></div>
+                                <span>beach</span>
+                            </div>
+
+                            <div class="chartItem">
+                                <strong>12</strong>
+                                <div class="bar barBlue" style="height: 31px;"></div>
+                                <span>coffee</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlightCard">
+                        <p class="highlightTitle">TOPIK PILIHAN KOMUNITAS</p>
+                        <h2>#sunset</h2>
+                        <p class="highlightDescription">
+                            48 memori menggunakan tag ini.
+                        </p>
+                        <div class="totalTag">24</div>
+                        <p class="totalDescription">tag unik tersedia</p>
+                    </div>
+                </section>
+
+                <!-- DAFTAR TAG -->
+                <section class="tagContainer">
+                    <div class="tagHeader">
+                        <h3>Daftar tag</h3>
+                        <p id="jumlahTag">24 tag tersedia</p>
+                    </div>
+
+                    <!-- PENCARIAN DAN SORTING -->
+                    <div class="searchBar">
+                        <input
+                            type="text"
+                            id="cariTag"
+                            placeholder="⌕  Cari nama tag..."
+                            aria-label="Cari tag"
+                        >
+                        <button class="sortBtn" type="button">
+                            Tag: A-Z 
+                            <img th:src="@{/assets/panah_sort.png}" alt="Urutkan">
+                        </button>
+                        <button class="addTagBtn" type="button" id="bukaTambah">
+                            + Tambah tag
+                        </button>
+                    </div>
+
+                    <!-- TABEL -->
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama tag</th>
+                                    <th>Jumlah memori</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="daftarTag">
+                                <tr>
+                                    <td class="tagName">#beach</td>
+                                    <td>18 memori</td>
+                                    <td>
+                                        <button
+                                            class="delete-button"
+                                            type="button"
+                                            data-tag="beach"
+                                            data-memori="18"
+                                        >Hapus</button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="tagName">#coffee</td>
+                                    <td>12 memori</td>
+                                    <td>
+                                        <button
+                                            class="delete-button"
+                                            type="button"
+                                            data-tag="coffee"
+                                            data-memori="12"
+                                        >Hapus</button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="tagName">#nature</td>
+                                    <td>36 memori</td>
+                                    <td>
+                                        <button
+                                            class="delete-button"
+                                            type="button"
+                                            data-tag="nature"
+                                            data-memori="36"
+                                        >Hapus</button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="tagName">#sunset</td>
+                                    <td>48 memori</td>
+                                    <td>
+                                        <button
+                                            class="delete-button"
+                                            type="button"
+                                            data-tag="sunset"
+                                            data-memori="48"
+                                        >Hapus</button>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- PAGINATION -->
+                    <div class="pagination">
+                        <p>1–4 dari 24 tag</p>
+                        <div class="pageBtn">
+                            <button type="button">←</button>
+                            <button class="current-page" type="button">1</button>
+                            <button type="button">2</button>
+                            <button type="button">3</button>
+                            <button type="button">...</button>
+                            <button type="button">→</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- INFORMASI TAG -->
+                <section class="infoContainer">
+                    <h4>Tag unik, galeri tetap aman</h4>
+                    <p>
+                        Nama tag harus unik. Menghapus tag hanya melepasnya dari memori;
+                        memori tidak ikut dihapus.
+                    </p>
+                </section>
+            </main>
+        </div>
+
+        <!-- POP-UP HAPUS TAG -->
+        <div class="popupHapus" id="popupHapus">
+            <div class="isiPopup">
+                <div class="headerPopup">
+                    <p>KONFIRMASI PENGHAPUSAN</p>
+                    <button type="button" class="tutupPopup" id="tutupHapus">×</button>
+                </div>
+                <h2 id="judulHapus">Hapus tag "sunset"?</h2>
+                <p class="deskripsiPopup">
+                    Tag ini akan dilepas dari semua memori terkait.
+                </p>
+                <div class="infoPenghapusan">
+                    <h3>
+                        <span id="memoriHapus">48</span> memori tetap tersimpan
+                    </h3>
+
+                    <p>
+                        Hanya tag yang dihapus. Memori tidak akan terhapus
+                        dan tetap tersedia di galeri.
+                    </p>
+                </div>
+
+                <div class="tombolPopup">
+                    <button type="button" class="batalPopup" id="batalHapus">
+                        Batal
+                    </button>
+
+                    <button type="button" class="konfirmasiHapus" id="konfirmasiHapus">
+                        Hapus tag
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- POP-UP TAMBAH TAG -->
+        <div class="popupTambah" id="popupTambah">
+            <div class="isiPopup">
+                <div class="headerPopup">
+                    <p>TAG BARU</p>
+                    <button type="button" class="tutupPopup" id="tutupTambah">×</button>
+                </div>
+                <h2>Tambahkan tag</h2>
+                <p class="deskripsiPopup">
+                    Buat topik baru untuk memori di komunitas.
+                </p>
+
+                <div class="formTag">
+                    <label for="namaTag">Nama tag</label>
+                    <input
+                        type="text"
+                        id="namaTag"
+                        placeholder="Masukkan nama tag"
+                    >
+                    <p class="pesanError" id="pesanError">
+                        Tag sudah ada. Gunakan nama yang berbeda.
+                    </p>
+                    <p class="petunjukTag">
+                        Nama tag harus unik, tanpa tanda #.
+                    </p>
+                </div>
+
+                <div class="tombolPopup">
+                    <button type="button" class="batalPopup" id="batalTambah">
+                        Batal
+                    </button>
+                    <button
+                        type="button"
+                        class="konfirmasiTambah"
+                        id="konfirmasiTambah"
+                        disabled
+                    >
+                        Tambah tag
+                    </button>
+                </div>
+            </div>
+        </div>
+        <script th:src="@{/js/ManajemenTag.js}"></script>
+    </body>
+</html>
