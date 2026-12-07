@@ -63,8 +63,7 @@
             <div class="search">
                 <h2>Jelajahi Memori</h2>
                 <p th:text="|${gallery.totalItems()} memori dari komunitas|">sekian memori dari komunitas</p>
-                <span id="checkedTags">
-                </span>
+                <span id="checkedTags"></span>
                 <form th:action = "@{/user/dashboard}">
                     <input name="keyword" type="text" placeholder="Cari berdasarkan deskripsi memori..." th:value="${keyword}">
                     <div class="dropdown-checkbox" id="dropdown-tag">

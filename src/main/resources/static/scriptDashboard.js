@@ -9,7 +9,7 @@ const tagView = chosenTagContainer.querySelector('span#singleChekedTag');
 
 tagBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    dropdownListTag.classList.toggle('hidden');
+    dropdownListTag.classList.remove('hidden');
 });
 
 dropdownListTag.addEventListener('click', (e)=>{
@@ -23,6 +23,14 @@ document.addEventListener('click', () => {
 function tampilkanTagTerpilih() {
     let chosenTags = Array.from(checkboxes)
         .filter(cb => cb.checked);
+
+    const holder = document.querySelector('.dont-show');
+
+    if(chosenTags.length >=1) {
+        holder.remove();
+    } else {
+        holder.add();
+    }
     
     chosenTags.forEach(element => {
         const singleTag = document.createElement('span');

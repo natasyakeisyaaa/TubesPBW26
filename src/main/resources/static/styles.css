@@ -14,11 +14,12 @@ body {
     font-family: 'Inter', sans-serif; 
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    justify-content: space-between;
 }
 footer {
+    position : fixed;
     margin: 15px;
-    margin-bottom: 0;
+    bottom: 0;
     p#pagination {
         span {
             color: #71756F; 
@@ -123,9 +124,12 @@ div.search {
             border-radius: 15px;
             margin-right: 5px;
         }
+        .dont-show {
+            visibility: hidden;
+        }
     }
     form {
-        margin-top: 10px;
+        margin-top: 20px;
         display: flex;
         flex-direction: row;
         gap: 10px;
@@ -278,5 +282,12 @@ div.how-to {
         padding: 15px;
         border-radius: 10px;
         width: 30%;
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+            overflow: hidden;
+            object-fit: cover;
+        }
     }
 }
