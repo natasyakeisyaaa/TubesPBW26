@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Profil Pengguna</title>
+    <link rel="stylesheet" th:href="@{/profilPengguna_Galeri.css}">
+</head>
+
+<body>
+    <div th:replace="~{/../fragment/navbar :: navbar('jelajahi')}"></div>
+    <main>
+        <div class="profil">
+            <h1 th:text="|${username}|">Wombats</h1>
+            <p th:text="|@${username}|">@Wombats</p>
+            <p>Menjelajah Indonesia, satu bingkai dalam satu waktu.</p>
+        </div>
+        <!-- cocokin th nya -->
+        <div class="search">
+            <h2>Galeri Memori</h2>
+            <p th:text="|${memories.num} memori|">memori</p>
+            <div id="checkedTags">
+                <span th:each="tag : ${daftarTag}" class="checked-tag">
+                    <span th:text="${tag}">tags</span>
+                    <a th:href="@{/input/search(
+                        input-search-deskripsi=${param['input-search-deskripsi']},
+                        removeTag=${tag})}" class="delete-tags">x</a>
+                </span>
+            </div>
+            <form th:action="@{/input/search}" method="get">
+                <input name="input-search-deskripsi" type="text" placeholder="Cari berdasarkan deskripsi memori..."
+                    th:value="${param['input-search-deskripsi']}">
+
+                <select name="input-search-tag">
+                    <option value="">Pilih tag memori yang ingin dicari</option>
+                    <option th:each="tag : ${daftarSemuaTag}" th:value="${tag}" th:text="${tag}">
+                    </option>
+                </select>
+
+                <input name="input-terapkan" type="submit" value="Terapkan">
+                <a th:href="@{/input/search}">Reset</a>
+            </form>
+        </div>
+        <div th:if="${#lists.isEmpty(daftarMemori)}" class="empty-memori">
+            <p>Belum ada memori yang diunggah</p>
+        </div>
+        <div th:unless="${#lists.isEmpty(daftarMemori)}" class="card-grid">
+            <div class="card-content" th:each="content : ${daftarMemori}">
+                <img th:src="${!#strings.isEmpty(content.image)}
+                                ? @{/user/uploads/{file}(file=${content.image})}
+                                : @{/assets/content/placeholder.png}"
+                    th:alt="${content.description}"
+                    alt="memori">
+
+                <div class="card-text">
+                    <span th:text="${content.description}">Deskripsi</span>
+                    <span class="card-meta" th:text="|${content.name}  -  ${content.date}|">netizen date</span>
+                    <div class="card-tags">
+                        <span class="tag" th:each="tag : ${content.daftarTag}" th:text="|#${tag}|">tags</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+            <footer>
+             <p id="pagination">
+                <span th:text="'Page ' + ${gallery.page()} + ' / ' + ${gallery.totalPages()}"></span>
+                <a th:if="${gallery.hasPrevious()}"
+                    th:href="@{/user/profilPengguna(keyword=${#strings.isEmpty(keyword) ? null : keyword}, tagIds=${#lists.isEmpty(selectedTagIds) ? null : selectedTagIds}, page=${gallery.page() - 1})}">Previous</a>
+                <a th:if="${gallery.hasNext()}"
+                    th:href="@{/user/profilPengguna(keyword=${#strings.isEmpty(keyword) ? null : keyword}, tagIds=${#lists.isEmpty(selectedTagIds) ? null : selectedTagIds}, page=${gallery.page()+ 1})}">Next</a>
+            </p>
+        </footer>
+</body>
+
+</html>

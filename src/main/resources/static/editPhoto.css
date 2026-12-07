@@ -1,0 +1,390 @@
+@font-face {
+    font-family: 'Inter';
+    src: url('/assets/inter/InterVariable.ttf');
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('/assets/inter/InterVariable-Italic.ttf');
+    font-style: italic;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #FAF8F6;
+    font-family: 'Inter', sans-serif;
+    color: #292929;
+}
+
+.container {
+    max-width: 1166px;
+    margin: 32px auto;
+}
+
+.back-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #73715A;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.back-link img {
+    width: 12px;
+    height: 12px;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 0 0 4px;
+}
+
+.noteHeader {
+    color: #81817D;
+    margin: 0 0 40px;
+    font-size: 14px;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1.06fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.kiri,
+.kanan {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.pilih-memori,
+.detail-memori {
+    background-color: white;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+h3 {
+    font-size: 18px;
+    margin: 0 0 20px;
+}
+
+.preview {
+    width: 100%;
+    height: 312px;
+    background-color: #F5F3F0;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #85857E;
+    font-size: 14px;
+}
+
+.preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#fileName {
+    font-size: 14px;
+    margin: 18px 0 44px;
+}
+
+.upload-area {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.upload-button {
+    background-color: #F0F0EB;
+    border-radius: 9px;
+    padding: 14px 18px;
+    width: 185px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+
+.upload-area span {
+    font-size: 12px;
+    color: #85857E;
+}
+
+.share-info {
+    background-color: #F5E9E7;
+    border-radius: 10px;
+    padding: 22px 24px;
+    min-height: 122px;
+}
+
+.share-info h4 {
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.share-info p {
+    margin: 0;
+    font-size: 14px;
+    color: #81817D;
+}
+
+.detail-memori h3 {
+    margin-bottom: 26px;
+}
+
+.detail-memori>label,
+.tag-section>label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+textarea {
+    width: 100%;
+    height: 110px;
+    resize: none;
+    border: none;
+    outline: none;
+    border-radius: 9px;
+    background-color: #FAF8F6;
+    padding: 16px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.description-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #85857E;
+    margin-top: 10px;
+}
+
+.tag-section {
+    margin-top: 32px;
+}
+
+.tag-section>p {
+    font-size: 13px;
+    color: #85857E;
+    margin: 0 0 16px;
+}
+
+.selected-tags {
+    min-height: 52px;
+    background-color: #FAF8F6;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    gap: 10px;
+}
+
+.tag-placeholder {
+    color: #85857E;
+    font-size: 13px;
+}
+
+.tag-options {
+    background-color: #FAF8F6;
+    border-radius: 9px;
+    margin-top: 8px;
+    padding: 12px 16px;
+}
+
+#searchTag {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    padding: 4px 0 14px;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.tag-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 8px 0;
+}
+
+.tag-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.tag-option input {
+    accent-color: #73715A;
+    width: 14px;
+    height: 14px;
+}
+
+.required-note {
+    display: block;
+    color: #85857E;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.form-buttons button {
+    border: none;
+    border-radius: 9px;
+    padding: 14px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#hapusSubmit {
+    background-color: #A74343;
+    color: white;
+}
+
+#simpanPerubahan {
+    background-color: #73715A;
+    color: white;
+    width: 230px;
+}
+
+.popupAll {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.35);
+    z-index: 9999;
+
+    justify-content: center;
+    align-items: center;
+}
+
+.popupHapus {
+    width: 422px;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.popupHapus h3 {
+    font-size: 15px;
+    color: #626F47;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+.KontenPopup h2 {
+    font-size: 20px;
+    color: #292929;
+    margin: 0 0 8px;
+}
+
+.KontenPopup>p {
+    font-size: 11px;
+    line-height: 1.4;
+    color: #777;
+    margin: 0 0 5px;
+}
+
+.infoHapusPopup {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.popupPhoto {
+    width: 194px;
+    height: 113px;
+    flex-shrink: 0;
+}
+
+.popupPhoto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.popupDeskripsi {
+    font-size: 11px;
+    color: #222;
+    margin: 0 0 3px;
+    font-weight: 500;
+}
+
+.popupNama {
+    font-size: 10px;
+    color: #777;
+    margin: 0 0 8px;
+}
+
+.popupTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.popupTags span {
+    background-color: #F5EAE8;
+    color: #777;
+    font-size: 8px;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.popupButtons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 19px;
+}
+
+.popupButtons form {
+    margin: 0;
+}
+
+.popupButtons button {
+    width: 133px;
+    height: 34px;
+    border: none;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#batalHapus {
+    width: 76px;
+    background-color: #F0F0ED;
+    color: #333;
+}
+
+#konfirmasiHapus {
+    background-color: #A74343;
+    color: white;
+}
