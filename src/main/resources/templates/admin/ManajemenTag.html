@@ -13,20 +13,21 @@
             <aside class="sidebar">
                 <a class="logo" th:href="@{/admin/dashboard}">
                     <img th:src="@{/assets/logo.png}" alt="Logo">
-                    <span>picture sharing</span>
+                    <span>memorie</span>
                 </a>
 
                 <div class="sidebarMenu">
                     <p class="menu-title">ADMIN WORKSPACE</p>
                     <a class="menuPengguna" th:href="@{/admin/pengguna}">
-                        <img th:src="@{/assets/pengguna_hitam.png}" alt="">
+                        <img th:src="@{/assets/pengguna_krem.png}" alt="">
                         <span>Pengguna</span>
                     </a>
                     <a class="menuTag aktif" th:href="@{/admin/tag}">
                         <img th:src="@{/assets/tag_krem.png}" alt="">
+
                         <span>Tag &amp; statistik</span>
                     </a>
-                    <a class="backBtn" th:href="@{/}">
+                    <a class="backBtn">
                         <img th:src="@{/assets/panah_kiri.png}" alt="">
                         <span>Kembali ke galeri</span>
                     </a>
@@ -286,6 +287,6 @@
                 </div>
             </div>
         </div>
-        <script th:src="@{/js/ManajemenTag.js}"></script>
+        <script th:src="@{/ManajemenTag.js}"></script>
     </body>
 </html>

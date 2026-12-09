@@ -61,7 +61,7 @@ public class AuthController {
             saveSession(session, user);
 
             if (user.getRole() == Role.ADMIN) {
-                return "redirect:/admin/dashboard";
+                return "redirect:/admin/pengguna";
             } else {
                 return "redirect:/user/dashboard";
             }

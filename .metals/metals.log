@@ -101,3 +101,253 @@ org.eclipse.lsp4j.jsonrpc.ResponseErrorException: Request window/showMessageRequ
 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
 	at java.lang.Thread.run(Thread.java:1583)
 
+2026.12.09 17:44:27 INFO  Started: Metals version 1.6.9 in folders 'D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26' for client Visual Studio Code 1.149.1.
+2026.12.09 17:44:27 INFO  Memory monitor started
+2026.12.09 17:44:28 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.09 17:44:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:44:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:07 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:09 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:10 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:10 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:10 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:10 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:10 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:14 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:14 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:14 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:14 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:15 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:27 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java
+2026.12.09 17:45:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:27 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/PBW/Tubes/TubesPBW26/src/main/java/com/example/demo/controller/AuthController.java. Output:
+
+2026.12.09 17:45:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:41 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 17:45:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:11:27 INFO  Shutting down server
+2026.12.09 20:11:27 INFO  Memory monitor stopped
+2026.12.09 20:11:27 INFO  shutting down Metals
+2026.12.09 20:11:27 INFO  Exiting server
+2026.12.09 20:12:23 INFO  Started: Metals version 1.6.9 in folders 'D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26' for client Visual Studio Code 1.150.0.
+2026.12.09 20:12:24 INFO  time: initialize in 0.14s
+2026.12.09 20:12:35 INFO  Memory monitor started
+2026.12.09 20:12:42 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.09 20:13:02 INFO  Shutting down server
+2026.12.09 20:13:02 INFO  Memory monitor stopped
+2026.12.09 20:13:02 INFO  shutting down Metals
+2026.12.09 20:13:02 INFO  Exiting server
+2026.12.09 20:13:40 INFO  Started: Metals version 1.6.9 in folders 'D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26' for client Visual Studio Code 1.150.0.
+2026.12.09 20:13:46 INFO  Memory monitor started
+2026.12.09 20:13:52 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+Dec 09, 2026 8:13:54 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 09, 2026 8:13:54 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+2026.12.09 20:16:17 INFO  Shutting down server
+2026.12.09 20:16:17 INFO  Memory monitor stopped
+2026.12.09 20:16:17 INFO  shutting down Metals
+2026.12.09 20:16:17 INFO  Exiting server
+2026.12.09 20:16:17 ERROR Unexpected error initializing server: 
+org.eclipse.lsp4j.jsonrpc.ResponseErrorException: Request window/showMessageRequest failed with message: Canceled
+	at org.eclipse.lsp4j.jsonrpc.RemoteEndpoint.handleResponse(RemoteEndpoint.java:214)
+	at org.eclipse.lsp4j.jsonrpc.RemoteEndpoint.consume(RemoteEndpoint.java:198)
+	at org.eclipse.lsp4j.jsonrpc.json.StreamMessageProducer.handleMessage(StreamMessageProducer.java:189)
+	at org.eclipse.lsp4j.jsonrpc.json.StreamMessageProducer.listen(StreamMessageProducer.java:97)
+	at org.eclipse.lsp4j.jsonrpc.json.ConcurrentMessageProcessor.run(ConcurrentMessageProcessor.java:97)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.12.09 20:16:48 INFO  Started: Metals version 1.6.9 in folders 'D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26' for client Visual Studio Code 1.150.0.
+2026.12.09 20:16:54 INFO  Memory monitor started
+2026.12.09 20:16:59 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.09 20:17:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+Dec 09, 2026 8:17:04 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1
+2026.12.09 20:17:05 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:17:06 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+Dec 09, 2026 8:17:06 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 2
+Dec 09, 2026 8:17:06 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 5
+Dec 09, 2026 8:17:06 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+2026.12.09 20:17:06 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+Dec 09, 2026 8:17:07 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 10
+2026.12.09 20:17:07 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+Dec 09, 2026 8:17:08 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+2026.12.09 20:17:07 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+Dec 09, 2026 8:17:08 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+2026.12.09 20:17:08 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+Dec 09, 2026 8:17:09 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+2026.12.09 20:17:08 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+Dec 09, 2026 8:17:09 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 09, 2026 8:17:11 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 20
+2026.12.09 20:17:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+Dec 09, 2026 8:17:12 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 09, 2026 8:17:12 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 22
+2026.12.09 20:17:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+Dec 09, 2026 8:17:13 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 24
+Dec 09, 2026 8:17:13 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 4
+Dec 09, 2026 8:17:13 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 11
+Dec 09, 2026 8:17:20 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+2026.12.09 20:17:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:17:52 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java
+2026.12.09 20:17:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:17:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:06 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:06 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:11 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:11 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:11 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:11 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:11 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:14 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java
+2026.12.09 20:18:14 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 20:18:14 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/PBW/Tubes/TubesPBW26/src/main/java/com/example/demo/controller/AuthController.java. Output:
+
+2026.12.09 20:18:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:22 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:22 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:22 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:22 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:23 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java
+2026.12.09 20:18:23 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:23 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/PBW/Tubes/TubesPBW26/src/main/java/com/example/demo/controller/PageController.java. Output:
+
+2026.12.09 20:18:24 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:24 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:29 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/PBW/Tubes/TubesPBW26/src/main/java/com/example/demo/controller/PageController.java. Output:
+
+2026.12.09 20:18:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:31 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java
+2026.12.09 20:18:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:38 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:38 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:38 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:40 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:40 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:40 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:40 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:40 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:40 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:40 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:40 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:41 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:41 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:41 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:41 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java
+2026.12.09 20:18:41 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\AuthInterceptor.java. Using fallback presentation compiler.
+2026.12.09 20:18:41 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/PBW/Tubes/TubesPBW26/src/main/java/com/example/demo/config/AuthInterceptor.java. Output:
+
+2026.12.09 20:18:44 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\ImageController.java. Using fallback presentation compiler.
+Dec 09, 2026 8:18:44 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 153
+2026.12.09 20:18:44 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\ImageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:44 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\ImageController.java. Using fallback presentation compiler.
+Dec 09, 2026 8:18:44 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 156
+2026.12.09 20:18:44 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\ImageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:44 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:45 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java
+2026.12.09 20:18:45 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:45 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:45 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:45 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:50 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:50 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:50 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:50 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:56 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:56 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:56 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:57 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:58 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java
+2026.12.09 20:18:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:18:58 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/PBW/Tubes/TubesPBW26/src/main/java/com/example/demo/controller/PageController.java. Output:
+
+2026.12.09 20:19:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:19:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:19:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:19:02 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 20:19:03 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java
+2026.12.09 20:19:03 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.

@@ -13,34 +13,33 @@
             <div class="sidebar">
                 <div class="logo">
                     <img th:src="@{/assets/logo.png}" alt="Logo">
-                    <span>picture sharing</span>
+                    <span>memorie</span>
                 </div>
 
                 <div class="sidebarMenu">
                     <p class="menu-title">ADMIN WORKSPACE</p>
-                    <div class="menuPengguna aktif">
-                        <img th:src="@{/assets/pengguna_krem.png}" alt="Pengguna">
-                        <p>Pengguna</p>
-                    </div>
+                    <a class="menuPengguna aktif" th:href="@{/admin/pengguna}">
+                        <img src="/assets/pengguna_hitam.png" alt="Pengguna">
+                        <span>Pengguna</span>
+                    </a>
 
-                    <div class="menuTag">
-                        <img th:src="@{/assets/tag_hitam.png}" alt="">
-                        <p>Tag & statistik</p>
-                    </div>
+                    <a class="menuTag" th:href="@{/admin/tag}">
+                        <img src="/assets/tag_hitam.png" alt="">
+                        <span>Tag &amp; statistik</span>
+                    </a>
 
-                    <div class="backBtn">
+                    <a class="backBtn">
                         <img th:src="@{/assets/panah_kiri.png}" alt="">
-                        <p>Kembali ke galeri</p>
-                    </div>
-
+                        <span>Kembali ke galeri</span>
+                    </a>
                 </div>
 
                 <div class="adminInfo">
                     <h4>Administrator</h4>
                     <p>admin@picturesharing.id</p>
-                    <div class="logout">
-                        Keluar 
-                    </div>
+                    <form th:action="@{/logout}" method="post">
+                        <button class="logout" type="submit">Keluar</button>
+                    </form>
                 </div>
             </div>
 
@@ -60,8 +59,7 @@
                     <div class="statCard">
                         <p>Total pengguna</p>
                         <div class="statContent">
-                            <h2 th:text="'@' + ${pengguna.username}">128</h2>
-                            <span>+12 bulan ini</span>
+                            <h2 th:text="${totalPengguna ?: 0}">128</h2>
                         </div>
                     </div>
 
@@ -87,8 +85,8 @@
                     <div class="userHeader">
                         <h3>Daftar pengguna</h3>
                         <p>
-                            <span th:text="${totalPengguna ?: 0}">128</span>
-                            128 pengguna terdaftar
+                            <span text="">128</span>
+                            pengguna terdaftar
                         </p>
                     </div>
 
@@ -123,19 +121,31 @@
                             </thead>
 
                             <tbody>
+                                <tr>
+                                    <td class="username">@rakapratama</td>
+                                    <td>Raka Pratama</td>
+                                    <td>12</td>
+                                    <td>
+                                        <button
+                                            class="delete-button"
+                                            type="button"
+                                            data-id="1"
+                                            data-nama="Raka Pratama"
+                                            data-username="@rakapratama"
+                                            data-memori="12">
+                                            Hapus
+                                        </button>
+                                    </td>
+                                </tr>
+
                                 <tr th:each="pengguna : ${daftarPengguna}">
                                     <td class="username"
                                         th:text="'@' + ${pengguna.username}">
-                                        @alyarahma
                                     </td>
 
-                                    <td th:text="${pengguna.fullName}">
-                                        Alya Rahma
-                                    </td>
+                                    <td th:text="${pengguna.fullName}"></td>
 
-                                    <td th:text="${pengguna.jumlahMemori}">
-                                        7
-                                    </td>
+                                    <td th:text="${pengguna.jumlahMemori}"></td>
 
                                     <td>
                                         <button
@@ -145,7 +155,6 @@
                                             th:data-nama="${pengguna.fullName}"
                                             th:data-username="'@' + ${pengguna.username}"
                                             th:data-memori="${pengguna.jumlahMemori}">
-                                            Hapus
                                         </button>
                                     </td>
                                 </tr>
@@ -242,5 +251,6 @@
                 </div>
             </div>
         </div>
+        <script th:src="@{/ManajemenPengguna.js}"></script>
     </body>
 </html>

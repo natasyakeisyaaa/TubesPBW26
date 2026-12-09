@@ -29,7 +29,7 @@ public class AuthInterceptor implements HandlerInterceptor {
         if (sessionUser != null && (path.equals("/login") || path.equals("/signup"))) {
             // Cek apakah admin atau user
             if (sessionUser.role() == Role.ADMIN) {
-                response.sendRedirect("/admin/dashboard");
+                response.sendRedirect("/admin/pengguna");
             } else {
                 response.sendRedirect("/user/dashboard");
             }
