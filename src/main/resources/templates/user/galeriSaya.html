@@ -4,84 +4,129 @@
 <head>
     <title>Galeri Saya</title>
     <link rel="stylesheet" th:href="@{/profilPengguna_Galeri.css}">
+    <script th:src="@{/scriptDashboard.js}" defer></script>
+
 </head>
 
 <body>
     <div th:replace="~{fragment/navbar :: navbar('profil')}"></div>
     <main>
         <div class="profil">
-            <h1 th:text="|${session.user.fullName}|">Wombats</h1>
+            <h1 th:text="${session.user.fullName}">Wombats</h1>
             <p th:text="|@${session.user.username}|">@Wombats</p>
             <p>Menjelajah Indonesia, satu bingkai dalam satu waktu.</p>
 
             <div id="jumlahItem">
-                <p class="infoItem" th:text="|${gallery.totalItems()} memori|">sekian memori</p>
-                <p class="infoItem" th:text="|${tags.size()} tag digunakan|">sekian tag digunakan</p>
+                <p class="infoItem" th:text="|${gallery.totalItems()} memori|">
+                    sekian memori
+                </p>
+                <!-- <p class="infoItem" th:text="|${tags.size()} tag tersedia|">
+                    sekian tag tersedia
+                </p> -->
             </div>
         </div>
-        <!-- cocokin th nya -->
-        <div class="search">
-            <h2>Galeri Memori</h2>
-            <div id="checkedTags">
-                <span th:each="tag : ${daftarTag}" class="checked-tag">
-                    <span th:text="${tag}">tags</span>
-                    <a th:href="@{/input/search(
-                        input-search-deskripsi=${param['input-search-deskripsi']},
-                        removeTag=${tag})}"
-                        class="delete-tags">x</a>
+
+
+        <form th:action="@{/user/gallery}" method="get">
+
+            <div class="search">
+                <h2>Galeri Memori</h2>
+
+                <span id="checkedTags">
+                    <span class="dont-show">cumangisisupayatingginyagaberubah</span>
                 </span>
+
+                    <input name="keyword" type="text" placeholder="Cari berdasarkan deskripsi memori..."
+                        th:value="${keyword}">
+
+                    <div class="dropdown-checkbox" id="dropdown-tag">
+
+                        <button type="button" id="dropdown-btn">
+                            <span>Pilih Tag yang Anda cari</span>
+                        </button>
+
+                        <div class="dropdown-tags hidden">
+                            <span th:each="tag : ${tags}">
+                                <label class="tags-list">
+                                    <input type="checkbox" name="tagIds" th:value="${tag.id}"
+                                        th:checked="${#lists.contains(selectedTagIds, tag.id)}">
+
+                                    <span th:text="${tag.name}"></span>
+                                </label>
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <button name="terapkan-btn" id="terapkan-btn" type="submit">
+                        Terapkan
+                    </button>
+
+                    <a th:href="@{/user/gallery}" id="reset-btn">Reset</a>
             </div>
-            <form th:action="@{/input/search}" method="get">
-                <input name="input-search-deskripsi" type="text" placeholder="Cari berdasarkan deskripsi memori..." 
-                th:value="${param['input-search-deskripsi']}">
-                <select name="input-search-tag">
-                    <option value="">Pilih tag memori yang ingin dicari</option>
-                    <option th:each="tag : ${daftarSemuaTag}" th:value="${tag}" th:text="${tag}"></option>
-                </select>
-                <input name="input-terapkan" type="submit" value="Terapkan">
-                <a th:href="@{/input/search}">Reset</a>
-            </form>
-        </div>
-        <div th:if="${#lists.isEmpty(daftarMemori)}" class="empty-memori">
-            <p>Belum ada memori yang diunggah</p>
-        </div>
+        </form>
+        
+            <div th:if="${#lists.isEmpty(gallery.items())}" class="empty-memori">
+                <p>Belum ada memori yang diunggah</p>
+            </div>
 
-        <div th:unless="${#lists.isEmpty(daftarMemori)}" class="card-grid">
-            <div class="card-content" th:each="content : ${daftarMemori}">
-                <img th:src="${!#strings.isEmpty(content.image)}
-                    ? @{/user/uploads/{file}(file=${content.image})}
-                    : @{/assets/content/placeholder.png}"
-                    th:alt="${content.description}"
-                    alt="memori">
+            <div th:unless="${#lists.isEmpty(gallery.items())}" class="card-grid">
 
-                <div class="card-text">
-                    <span th:text="${content.description}">Deskripsi</span>
+                <div class="card-content" th:each="content : ${gallery.items()}">
 
-                    <span class="card-meta"
-                        th:text="|${content.name} - ${content.date}|">
-                        netizen date
-                    </span>
+                    <img th:src="@{/user/uploads/{file}(file=${content.imagePath})}" alt="memori">
 
-                    <div class="card-tags">
-                        <span class="tag"
-                            th:each="tag : ${content.daftarTag}"
-                            th:text="|#${tag}|">
-                            tags
+                    <div id="card-text">
+
+                        <span th:text="${content.description}">
+                            Deskripsi
                         </span>
+
+                        <span th:text="|${content.fullName} - ${content.uploadedAt}|">
+                            Nama pengguna - tanggal
+                        </span>
+
+                        <span id="card-row3">
+
+                            <span id="tags" th:each="tag : ${content.tags}">
+                                <span th:text="|#${tag.name}|">
+                                    tags
+                                </span>
+                            </span>
+
+                        </span>
+
                     </div>
                 </div>
             </div>
-        </div>
+
     </main>
-        <footer>
-             <p id="pagination">
-                <span th:text="'Page ' + ${gallery.page()} + ' / ' + ${gallery.totalPages()}"></span>
-                <a th:if="${gallery.hasPrevious()}"
-                    th:href="@{/user/galeriSaya(keyword=${#strings.isEmpty(keyword) ? null : keyword}, tagIds=${#lists.isEmpty(selectedTagIds) ? null : selectedTagIds}, page=${gallery.page() - 1})}">Previous</a>
-                <a th:if="${gallery.hasNext()}"
-                    th:href="@{/user/galeriSaya(keyword=${#strings.isEmpty(keyword) ? null : keyword}, tagIds=${#lists.isEmpty(selectedTagIds) ? null : selectedTagIds}, page=${gallery.page()+ 1})}">Next</a>
-            </p>
-        </footer>
+
+    <footer>
+        <p id="pagination">
+
+            <span th:text="'Page ' + ${gallery.page()} + ' / ' + ${gallery.totalPages()}">
+            </span>
+
+            <a th:if="${gallery.hasPrevious()}" th:href="@{/user/gallery(
+                    keyword=${#strings.isEmpty(keyword) ? null : keyword},
+                    tagIds=${#lists.isEmpty(selectedTagIds) ? null : selectedTagIds},
+                    page=${gallery.page() - 1}
+                )}">
+                Previous
+            </a>
+
+            <a th:if="${gallery.hasNext()}" th:href="@{/user/gallery(
+                    keyword=${#strings.isEmpty(keyword) ? null : keyword},
+                    tagIds=${#lists.isEmpty(selectedTagIds) ? null : selectedTagIds},
+                    page=${gallery.page() + 1}
+                )}">
+                Next
+            </a>
+
+        </p>
+    </footer>
+
 </body>
 
 </html>

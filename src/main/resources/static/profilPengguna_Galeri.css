@@ -29,58 +29,57 @@ div.profil p {
 
 div.search {
     margin: 15px;
-
     h2 {
         margin-bottom: 0;
     }
-
     p {
         margin-top: 0;
         color: #71756F;
     }
-
+    span#checkedTags {
+        #singleTagChosen {
+            background-color: #71756F;
+            color: white;
+            padding: 5px;
+            border-radius: 15px;
+            margin-right: 5px;
+        }
+        .dont-show {
+            visibility: hidden;
+        }
+    }
     form {
-        margin-top: 10px;
+        margin-top: 20px;
         display: flex;
-        align-items: center;
+        flex-direction: row;
         gap: 10px;
-
-        select,
-        input {
+        align-items: center;
+        button, input {
             border: 0;
             border-radius: 5px;
             padding: 10px;
-            box-sizing: border-box;
         }
-
-        select {
+        input, button#dropdown-btn {
+            background-color: white;
             color: #71756F;
-            flex: 2;
         }
-
-        input[name="input-search-deskripsi"] {
-            color: #71756F;
-            flex: 3;
-            min-width: 0;
+        input[name="keyword"] {
+            width: 80%;
         }
-
-        input[name="input-terapkan"] {
+        button#terapkan-btn {
             background-color: #71756F;
             color: white;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            flex: 0 0 auto;
         }
-
-        a {
-            color: #71756F;
-            background-color: #FAF8F6;
+        a#reset-btn {
             text-decoration: none;
-            font-size: 13px;
+            color: #71756F;
+        }
+        div.dropdown-tags {
+            background-color: #F5E9E7;
             padding: 10px;
-            border-radius: 5px;
-            flex: 0 0 auto;
+            border-radius: 10px;
+            z-index: 99;
+            position: absolute;
         }
     }
 }
@@ -139,23 +138,6 @@ div.empty-memori {
     }
 }
 
-.checked-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background-color: #71756F;
-    color: white;
-    padding: 2px 8px;
-    border-radius: 15px;
-    margin-right: 5px;
-}
-
-.delete-tags {
-    color: white;
-    text-decoration: none;
-    cursor: pointer;
-}
-
 div.profil #jumlahItem {
     display: flex;
     gap: 10px;
@@ -167,3 +149,31 @@ div.profil .infoItem {
     padding: 10px 15px;
     border-radius: 10px;
 }
+
+footer {
+    position : fixed;
+    margin: 15px;
+    bottom: 0;
+    p#pagination {
+        span {
+            color: #71756F; 
+        }
+        a {
+            text-decoration: none;
+            color: #F5E9E7;
+        }
+    }
+}
+
+span#checkedTags {
+        #singleTagChosen {
+            background-color: #71756F;
+            color: white;
+            padding: 5px;
+            border-radius: 15px;
+            margin-right: 5px;
+        }
+        .dont-show {
+            visibility: hidden;
+        }
+    }
