@@ -19,7 +19,9 @@ import com.example.demo.dto.ImageView;
 import com.example.demo.dto.PageResult;
 import com.example.demo.dto.SessionUser;
 import com.example.demo.model.Tag;
+import com.example.demo.model.User;
 import com.example.demo.service.ImageService;
+import com.example.demo.service.AuthService;
 
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -29,6 +31,7 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/user")
 @RequiredArgsConstructor 
 public class ImageController {
+    private final AuthService authService;
     private final ImageService imageService;
 
     @GetMapping("/dashboard")
@@ -44,6 +47,27 @@ public class ImageController {
 
         fillGalleryModel(keyword, tagIds, sessionUser.id(), page, model);
         return "user/galeriSaya";
+    }
+
+    @GetMapping("/gallery/{idUser}")
+    public String userGallery(@RequestParam(required = false) String keyword, @RequestParam(required = false) List<Long> tagIds, @RequestParam(defaultValue = "1") int page, @PathVariable Long idUser, HttpSession session, Model model) {
+        SessionUser sessionUser = getSessionUser(session);
+        if (sessionUser == null) {
+            return "redirect:login/";
+        }
+        if (sessionUser.id().equals(idUser)) {
+            return "redirect:/user/gallery";
+        }
+
+        try {
+            User targetUser = authService.search(idUser);
+            model.addAttribute("user", targetUser);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+            return "redirect:/user/dashboard";
+        }
+        fillGalleryModel(keyword, tagIds, idUser, page, model);
+        return "user/profilPengguna";
     }
     
     @GetMapping("/upload")

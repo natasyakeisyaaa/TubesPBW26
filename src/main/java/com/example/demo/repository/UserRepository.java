@@ -27,6 +27,18 @@ public class UserRepository {
     }
 
     /**
+     * Method untuk mencari user berdasarkan username
+     * @param id
+     * @return {@code Optional<User>} yang berisi user jika ditemukan, {@code Optional.empty()} jika tidak ditemukan.
+     */
+    public Optional<User> findById(Long id) {
+        return db.sql("SELECT * FROM Users WHERE id = :id")
+            .param("id", id)
+            .query(User.class)
+            .optional();
+    }
+
+    /**
      * Method untuk menyimpan user baru ke database
      * @param user 
      * @return {@code Long} yang berisi id user yang baru disimpan

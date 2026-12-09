@@ -55,12 +55,15 @@
                                     </span>
                                 </span>
                             </span>
-                            <a th:href="@{/gallery}">Lihat profil</a>
+                            <a th:href="@{/user/gallery/{idUser}(idUser=${content.userId})}">Lihat profil</a>
                         </span>
                     </div>
                 </div>
             </div>
         </main>
+        <div class="error-box">
+            <p class="error-msg" th:if="${error}" th:text="${error}"></p>
+        </div>
         <footer>
              <p id="pagination">
                 <span th:text="'Page ' + ${gallery.page()} + ' / ' + ${gallery.totalPages()}"></span>

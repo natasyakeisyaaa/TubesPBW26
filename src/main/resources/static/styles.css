@@ -54,16 +54,6 @@ footer {
         padding: 20px;
         width: 25%;
         margin-bottom: 20px;
-        div.error-box {
-            display: flex;
-            flex-direction: column;
-            .error-msg {
-                color: red;
-                font-size: 10px;
-                margin-top: 10px;
-                margin-bottom: 0;
-            }
-        }
        
         input {
             border: none;
@@ -77,6 +67,16 @@ footer {
     a {
         text-decoration: underline;
         color: #71756F;
+    }
+}
+div.error-box {
+    display: flex;
+    flex-direction: column;
+    .error-msg {
+        color: red;
+        font-size: 10px;
+        margin-top: 10px;
+        margin-bottom: 0;
     }
 }
 button.auth-btn {
@@ -104,7 +104,7 @@ button.auth-btn {
     }
 }
 
-div.greetings {
+div.greetings, div.profil {
     background-color: #F5E9E7;
     margin: 15px;
     padding: 10px 15px;
@@ -117,6 +117,9 @@ div.search {
     margin: 15px;
     h2 {
         margin-bottom: 0;
+    }
+    h2#galeri-memori {
+        margin-bottom: 16px;
     }
     p {
         margin-top: 0;

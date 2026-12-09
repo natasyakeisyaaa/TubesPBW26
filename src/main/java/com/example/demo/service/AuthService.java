@@ -61,4 +61,12 @@ public class AuthService {
         // Return user jika benar
         return user;
     }
+
+    public User search(Long id) {
+        // Cari user dari db, throw error jika tidak ditemukan
+        User user = db.findById(id).orElseThrow(() -> new IllegalArgumentException("User tidak ditemukan"));
+
+        // Return user jika benar
+        return user;
+    }
 }
