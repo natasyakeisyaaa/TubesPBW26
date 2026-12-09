@@ -177,3 +177,7 @@ span#checkedTags {
             visibility: hidden;
         }
     }
+
+.hidden {
+    display: none;
+}

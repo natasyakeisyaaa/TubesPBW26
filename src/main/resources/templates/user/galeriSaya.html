@@ -27,15 +27,13 @@
         </div>
 
 
-        <form th:action="@{/user/gallery}" method="get">
+        <div class="search">
+            <h2>Galeri Memori</h2>
+            <span id="checkedTags">
+                <span class="dont-show">cumangisisupayatingginyagaberubah</span>
+            </span>
 
-            <div class="search">
-                <h2>Galeri Memori</h2>
-
-                <span id="checkedTags">
-                    <span class="dont-show">cumangisisupayatingginyagaberubah</span>
-                </span>
-
+            <form th:action="@{/user/gallery}">
                     <input name="keyword" type="text" placeholder="Cari berdasarkan deskripsi memori..."
                         th:value="${keyword}">
 
@@ -63,9 +61,9 @@
                     </button>
 
                     <a th:href="@{/user/gallery}" id="reset-btn">Reset</a>
+                </form>
             </div>
-        </form>
-        
+
             <div th:if="${#lists.isEmpty(gallery.items())}" class="empty-memori">
                 <p>Belum ada memori yang diunggah</p>
             </div>
