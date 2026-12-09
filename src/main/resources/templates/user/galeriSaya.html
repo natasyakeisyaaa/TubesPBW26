@@ -7,16 +7,16 @@
 </head>
 
 <body>
-    <div th:replace="~{/../fragment/navbar :: navbar('jelajahi')}"></div>
+    <div th:replace="~{fragment/navbar :: navbar('profil')}"></div>
     <main>
         <div class="profil">
-            <h1 th:text="|${username}|">Wombats</h1>
-            <p th:text="|@${username}|">@Wombats</p>
+            <h1 th:text="|${session.user.fullName}|">Wombats</h1>
+            <p th:text="|@${session.user.username}|">@Wombats</p>
             <p>Menjelajah Indonesia, satu bingkai dalam satu waktu.</p>
 
             <div id="jumlahItem">
-                <p class="infoItem" th:text="|${memories.num} memori|">sekian memori</p>
-                <p class="infoItem" th:text="|${tag.num} tag digunakan|">sekian tag digunakan</p>
+                <p class="infoItem" th:text="|${gallery.totalItems()} memori|">sekian memori</p>
+                <p class="infoItem" th:text="|${tags.size()} tag digunakan|">sekian tag digunakan</p>
             </div>
         </div>
         <!-- cocokin th nya -->

@@ -43,7 +43,7 @@ public class ImageController {
         if (sessionUser == null) return "redirect:/login";
 
         fillGalleryModel(keyword, tagIds, sessionUser.id(), page, model);
-        return "test/user-gallery";
+        return "user/galeriSaya";
     }
     
     @GetMapping("/upload")
@@ -53,7 +53,7 @@ public class ImageController {
 
         model.addAttribute("uploadForm", uploadForm);
         model.addAttribute("tags", tags);
-        return "test/upload-image";
+        return "user/uploadPhoto";
     }
     
     @PostMapping("/upload")
@@ -67,7 +67,7 @@ public class ImageController {
 
         if (res.hasErrors()) {
             model.addAttribute("tags", imageService.getAllTags());
-            return "test/upload-image";
+            return "user/uploadPhoto";
         }
 
         try {
@@ -77,7 +77,7 @@ public class ImageController {
         } catch (IllegalArgumentException | IllegalStateException e) {
             model.addAttribute("error", e.getMessage());
             model.addAttribute("tags", imageService.getAllTags());
-            return "test/upload-image";
+            return "user/uploadPhoto";
         }
     }
     
@@ -97,7 +97,7 @@ public class ImageController {
             model.addAttribute("image", existing);
             model.addAttribute("tags", imageService.getAllTags());
 
-            return "test/edit-image";
+            return "user/editPhoto";
         } catch (IllegalArgumentException e) {
             attributes.addFlashAttribute("error", e.getMessage());
             return "redirect:/user/gallery";
@@ -120,7 +120,7 @@ public class ImageController {
         if (res.hasErrors()) {
             model.addAttribute("image", existing);
             model.addAttribute("tags", imageService.getAllTags());
-            return "test/edit-image";
+            return "user/editPhoto";
         }
 
         try {
@@ -131,7 +131,7 @@ public class ImageController {
             model.addAttribute("error", e.getMessage());
             model.addAttribute("image", existing);
             model.addAttribute("tags", imageService.getAllTags());
-            return "test/edit-image";
+            return "user/editPhoto";
         }
     }
     

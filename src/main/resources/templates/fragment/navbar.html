@@ -29,7 +29,8 @@
             }
             .header-action {
                 a {
-                    color:#71756F
+                    color:#71756F;
+                    margin-right: 30px;
                 }
                 a.active {
                     background-color: #F5E9E7;
@@ -55,13 +56,13 @@
             <p>memorie</p>
         </div>
         <div class="header-action">
-            <a id="jelajahi" th:href="@{/dashboard}"
+            <a id="jelajahi" th:href="@{/user/dashboard}"
                th:classappend="${activePage=='jelajahi'} ? 'active' : ''">Jelajahi</a>
-            <a id="galeri-saya" th:href="@{/gallery}"
+            <a id="galeri-saya" th:href="@{/user/gallery}"
                th:classappend="${activePage=='profil'} ? 'active' : ''">Galeri saya</a>
         </div>
         <div class="unggah-memori">
-            <a id="tambah_memori" th:href="@{/upload}">+ Unggah Memori</a>
+            <a id="tambah_memori" th:href="@{/user/upload}">+ Unggah Memori</a>
         </div>
     </header>
 </div>
