@@ -89,54 +89,44 @@ div.search {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 15px;
-
     .card-content {
         background-color: white;
         min-width: 0;
         border-radius: 10px;
-
         img {
             width: 100%;
-            height: 200px;
-            object-fit: cover;
+            height:200px;
             border-radius: 10px 10px 0 0;
         }
-
-        .card-text {
+        #card-text {
             margin: 10px;
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
-
-        .card-meta {
+        span:nth-of-type(2), span span{
             color: #71756F;
         }
-
-        .card-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-        }
-
-        .tag {
-            color: #71756F;
-            background-color: #F5E9E7;
+        span span {
             border-radius: 20px;
+            background-color: #F5E9E7;
             padding: 0 5px;
+        }
+        #card-row3 {
+            display: flex;
+            justify-content: space-between;
         }
     }
 }
-
 div.empty-memori {
     display: flex;
     justify-content: center;
-
     p {
         color: #71756F;
         font-style: italic;
     }
 }
+
 
 div.profil #jumlahItem {
     display: flex;
@@ -164,19 +154,6 @@ footer {
         }
     }
 }
-
-span#checkedTags {
-        #singleTagChosen {
-            background-color: #71756F;
-            color: white;
-            padding: 5px;
-            border-radius: 15px;
-            margin-right: 5px;
-        }
-        .dont-show {
-            visibility: hidden;
-        }
-    }
 
 .hidden {
     display: none;

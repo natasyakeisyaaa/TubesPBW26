@@ -40,4 +40,4 @@ out/
 .env
 
 ### Image Uploads ###
-uploads/
+# uploads/

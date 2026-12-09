@@ -185,16 +185,6 @@ textarea {
     margin: 0 0 16px;
 }
 
-.selected-tags {
-    min-height: 52px;
-    background-color: #FAF8F6;
-    border-radius: 9px;
-    display: flex;
-    align-items: center;
-    padding: 10px 12px;
-    gap: 10px;
-}
-
 .tag-placeholder {
     color: #85857E;
     font-size: 13px;
@@ -283,4 +273,16 @@ textarea {
     background-color: #73715A;
     color: white;
     width: 230px;
+}
+
+.selected-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.singleTagChosen {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background-color: #e8e8e8;
 }

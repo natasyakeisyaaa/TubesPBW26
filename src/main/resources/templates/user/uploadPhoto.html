@@ -66,11 +66,11 @@
 
                         <h3>Detail memori</h3>
 
-                        <label for="deskripsiMemori">
+                        <label for="description">
                             Deskripsi memori *
                         </label>
 
-                        <textarea name="deskripsiMemori" id="deskripsiMemori" maxlength="120"
+                        <textarea name="description" id="deskripsiMemori" maxlength="120"
                             placeholder="Ceritakan momenmu"></textarea>
 
                         <div class="description-info">
@@ -88,6 +88,7 @@
 
                             <div class="selected-tags" id="selectedTags">
                                 <span class="tag-placeholder">Tag terpilih akan ditampilkan disini</span>
+                                <span id="checkedTags"></span>
                             </div>
 
                             <div class="tag-options">
@@ -130,6 +131,10 @@
     const previewText = document.getElementById('previewText');
     const fileName = document.getElementById('fileName');
 
+    const checkboxes = document.querySelectorAll('input[name="tagIds"]');
+    const chosenTagContainer = document.querySelector('span#checkedTags');
+    const holder = document.querySelector('.tag-placeholder');
+
     uploadInput.addEventListener('change', function () {
         const file = this.files[0];
 
@@ -147,6 +152,34 @@
             fileName.textContent = '';
         }
     });
+
+    function tampilkanTagTerpilih() {
+        let chosenTags = Array.from(checkboxes).filter(cb => cb.checked);
+
+        const holder = document.querySelector('.tag-placeholder');
+
+        chosenTagContainer.innerHTML = '';
+
+        if (chosenTags.length >= 1) {
+            holder.hidden = true;
+        } else {
+            holder.hidden = false;
+        }
+
+        chosenTags.forEach(element => {
+            const singleTag = document.createElement('span');
+            singleTag.classList.add('singleTagChosen');
+            singleTag.textContent = element.nextElementSibling.textContent;
+
+            chosenTagContainer.appendChild(singleTag);
+        });
+    }
+
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', tampilkanTagTerpilih);
+    });
+
+    tampilkanTagTerpilih();
 </script>
 
 </html>
