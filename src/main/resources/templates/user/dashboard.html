@@ -46,11 +46,13 @@
                     <img th:src="@{/user/uploads/{file}(file=${content.imagePath})}" alt="memori">
                     <div id="card-text">
                         <span th:text="${content.description}">Deskripsi</span>                    
-                        <span th:text="|${content.fullName}  -  ${content.uploadedAt}|">netizen date</span> 
+                        <span th:text="|${content.username}  -  ${content.uploadedAt}|">netizen date</span> 
                         <span id="card-row3">
-                            <span id="tags" th:each="tag : ${content.tags}">
-                                <span th:text="|#${tag.name}|">
-                                    tags
+                            <span id="tags-content">
+                                <span id="tags" th:each="tag : ${content.tags}">
+                                    <span th:text="|#${tag.name}|">
+                                        tags
+                                    </span>
                                 </span>
                             </span>
                             <a th:href="@{/gallery}">Lihat profil</a>

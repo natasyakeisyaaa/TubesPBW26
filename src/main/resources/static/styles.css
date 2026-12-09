@@ -17,16 +17,22 @@ body {
     justify-content: space-between;
 }
 footer {
-    position : fixed;
+    position : relative;
     margin: 15px;
     bottom: 0;
     p#pagination {
+        font-size: 20px;
         span {
             color: #71756F; 
+            margin-right: 10px;
         }
         a {
             text-decoration: none;
-            color: #F5E9E7;
+            color: #71756F;
+            margin-right: 10px;
+            background-color: #F5E9E7;
+            border-radius: 10px;
+            padding : 5px;
         }
     }
 }
@@ -174,7 +180,7 @@ div.search {
         border-radius: 10px;
         img {
             width: 100%;
-            height:200px;
+            height:312px;
             border-radius: 10px 10px 0 0;
         }
         #card-text {
@@ -183,17 +189,34 @@ div.search {
             flex-direction: column;
             gap: 10px;
         }
-        span:nth-of-type(2), span span{
+        /* untuk username dan tanggal upload */
+        span:nth-of-type(2) { 
             color: #71756F;
         }
-        span span {
-            border-radius: 20px;
-            background-color: #F5E9E7;
-            padding: 0 5px;
-        }
+
+        
         #card-row3 {
             display: flex;
             justify-content: space-between;
+
+            #tags-content {
+                display: flex;
+                gap: 5px;
+                span {
+                    border-radius: 20px;
+                    color: #71756F;
+                    background-color: #F5E9E7;
+                    padding: 2px 5px;
+                    margin-right: 5px;
+                }
+            }
+        }
+        a {
+            text-decoration: none;
+            background-color: #71756F;
+            color: #F5E9E7;
+            border-radius: 10px;
+            padding: 0 5px;
         }
     }
 }
