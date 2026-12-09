@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Manajemen Tag</title>
-        <link rel="stylesheet" th:href="@{/css/ManajemenTag.css}">
+        <link rel="stylesheet" th:href="@{/adminManajemen.css}">
     </head>
 
     <body>
@@ -56,52 +56,49 @@
                     <div class="chartCard">
                         <h3>Tag paling banyak digunakan</h3>
                         <p>Jumlah memori per tag · seluruh waktu</p>
+
                         <div class="chart">
-                            <div class="chartItem">
-                                <strong>48</strong>
-                                <div class="bar barOlive" style="height: 125px;"></div>
-                                <span>sunset</span>
+                            <div class="chartItem"
+                                th:each="tag, iterStat : ${tagTerpopuler}">
+
+                                <strong th:text="${tag.jumlahMemori}">48</strong>
+
+                                <div class="bar"
+                                    th:classappend="${iterStat.index % 3 == 0 ? ' barOlive' : (iterStat.index % 3 == 1 ? ' barBlue' : ' barPink')}"
+                                    th:style="|height: ${tag.tinggiBar}px;|">
+                                </div>
+
+                                <span th:text="${tag.nama}">sunset</span>
                             </div>
 
-                            <div class="chartItem">
-                                <strong>36</strong>
-                                <div class="bar barBlue" style="height: 94px;"></div>
-                                <span>nature</span>
-                            </div>
-
-                            <div class="chartItem">
-                                <strong>28</strong>
-                                <div class="bar barPink" style="height: 73px;"></div>
-                                <span>vacation</span>
-                            </div>
-
-                            <div class="chartItem">
-                                <strong>24</strong>
-                                <div class="bar barBlue" style="height: 63px;"></div>
-                                <span>travel</span>
-                            </div>
-
-                            <div class="chartItem">
-                                <strong>18</strong>
-                                <div class="bar barPink" style="height: 47px;"></div>
-                                <span>beach</span>
-                            </div>
-
-                            <div class="chartItem">
-                                <strong>12</strong>
-                                <div class="bar barBlue" style="height: 31px;"></div>
-                                <span>coffee</span>
-                            </div>
+                            <p th:if="${tagTerpopuler == null or #lists.isEmpty(tagTerpopuler)}">
+                                Belum ada tag yang digunakan.
+                            </p>
                         </div>
                     </div>
 
                     <div class="highlightCard">
                         <p class="highlightTitle">TOPIK PILIHAN KOMUNITAS</p>
-                        <h2>#sunset</h2>
-                        <p class="highlightDescription">
-                            48 memori menggunakan tag ini.
+
+                        <h2 th:if="${tagTeratas != null}"
+                            th:text="|#${tagTeratas.nama}|">
+                            #sunset
+                        </h2>
+
+                        <h2 th:if="${tagTeratas == null}">Belum ada</h2>
+
+                        <p class="highlightDescription"
+                        th:if="${tagTeratas != null}">
+                            <span th:text="${tagTeratas.jumlahMemori}">48</span>
+                            memori menggunakan tag ini.
                         </p>
-                        <div class="totalTag">24</div>
+
+                        <p class="highlightDescription"
+                        th:if="${tagTeratas == null}">
+                            Belum ada tag yang digunakan.
+                        </p>
+
+                        <div class="totalTag" th:text="${totalTag ?: 0}">24</div>
                         <p class="totalDescription">tag unik tersedia</p>
                     </div>
                 </section>
@@ -110,7 +107,10 @@
                 <section class="tagContainer">
                     <div class="tagHeader">
                         <h3>Daftar tag</h3>
-                        <p id="jumlahTag">24 tag tersedia</p>
+                        <p id="jumlahTag">
+                            <span th:text="${totalTag ?: 0}">24</span>
+                            tag tersedia
+                        </p>
                     </div>
 
                     <!-- PENCARIAN DAN SORTING -->
@@ -140,78 +140,64 @@
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody id="daftarTag">
-                                <tr>
-                                    <td class="tagName">#beach</td>
-                                    <td>18 memori</td>
-                                    <td>
-                                        <button
-                                            class="delete-button"
-                                            type="button"
-                                            data-tag="beach"
-                                            data-memori="18"
-                                        >Hapus</button>
-                                    </td>
-                                </tr>
+                        <tbody id="daftarTag">
+                            <tr th:each="tag : ${daftarTag}">
+                                <td class="tagName" th:text="|#${tag.nama}|">
+                                    #beach
+                                </td>
 
-                                <tr>
-                                    <td class="tagName">#coffee</td>
-                                    <td>12 memori</td>
-                                    <td>
-                                        <button
-                                            class="delete-button"
-                                            type="button"
-                                            data-tag="coffee"
-                                            data-memori="12"
-                                        >Hapus</button>
-                                    </td>
-                                </tr>
+                                <td>
+                                    <span th:text="${tag.jumlahMemori}">18</span>
+                                    memori
+                                </td>
 
-                                <tr>
-                                    <td class="tagName">#nature</td>
-                                    <td>36 memori</td>
-                                    <td>
-                                        <button
-                                            class="delete-button"
-                                            type="button"
-                                            data-tag="nature"
-                                            data-memori="36"
-                                        >Hapus</button>
-                                    </td>
-                                </tr>
+                                <td>
+                                    <button
+                                        class="delete-button"
+                                        type="button"
+                                        th:data-id="${tag.id}"
+                                        th:data-tag="${tag.nama}"
+                                        th:data-memori="${tag.jumlahMemori}">
+                                        Hapus
+                                    </button>
+                                </td>
+                            </tr>
 
-                                <tr>
-                                    <td class="tagName">#sunset</td>
-                                    <td>48 memori</td>
-                                    <td>
-                                        <button
-                                            class="delete-button"
-                                            type="button"
-                                            data-tag="sunset"
-                                            data-memori="48"
-                                        >Hapus</button>
-                                    </td>
-                                </tr>
-
-                            </tbody>
+                            <tr th:if="${daftarTag == null or #lists.isEmpty(daftarTag)}">
+                                <td colspan="3">Belum ada tag tersedia.</td>
+                            </tr>
+                        </tbody>
 
                         </table>
 
                     </div>
 
-                    <!-- PAGINATION -->
-                    <div class="pagination">
-                        <p>1–4 dari 24 tag</p>
-                        <div class="pageBtn">
-                            <button type="button">←</button>
-                            <button class="current-page" type="button">1</button>
-                            <button type="button">2</button>
-                            <button type="button">3</button>
-                            <button type="button">...</button>
-                            <button type="button">→</button>
-                        </div>
+                <!-- PAGINATION -->
+                <div class="pagination">
+                    <p>
+                        <span th:text="${awalData ?: 0}">1</span>–<span
+                            th:text="${akhirData ?: 0}">4</span>
+                        dari
+                        <span th:text="${totalTag ?: 0}">24</span> tag
+                    </p>
+
+                    <div class="pageBtn">
+                        <a th:if="${halamanSaatIni > 1}"
+                        th:href="@{/admin/tag(page=${halamanSaatIni - 1})}">
+                            ←
+                        </a>
+
+                        <button class="current-page" type="button"
+                                th:text="${halamanSaatIni ?: 1}">
+                            1
+                        </button>
+
+                        <a th:if="${halamanSaatIni < totalHalaman}"
+                        th:href="@{/admin/tag(page=${halamanSaatIni + 1})}">
+                            →
+                        </a>
                     </div>
-                </section>
+                </div>
 
                 <!-- INFORMASI TAG -->
                 <section class="infoContainer">

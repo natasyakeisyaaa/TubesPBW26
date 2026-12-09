@@ -1,0 +1,103 @@
+2026.12.07 07:25:34 INFO  Tracing is disabled for protocol LSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at d:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\.metals\lsp.trace.json or C:\Users\Vilya\AppData\Local\scalameta\metals\cache\lsp.trace.json
+2026.12.07 07:25:36 INFO  logging to files D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\.metals\metals.log
+2026.12.07 07:25:36 INFO  Started: Metals version 1.6.9 in folders 'D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26' for client Visual Studio Code 1.149.0.
+2026.12.07 07:25:36 INFO  Memory monitor started
+2026.12.07 07:25:37 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.07 07:25:37 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\test\java\com\example\demo\DemoApplicationTests.java. Using fallback presentation compiler.
+2026.12.07 07:25:38 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\test\java\com\example\demo\DemoApplicationTests.java. Using fallback presentation compiler.
+2026.12.07 07:36:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\test\java\com\example\demo\DemoApplicationTests.java. Using fallback presentation compiler.
+2026.12.07 07:36:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\PasswordConfig.java. Using fallback presentation compiler.
+2026.12.07 07:36:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\PasswordConfig.java. Using fallback presentation compiler.
+Dec 07, 2026 7:36:46 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 8
+2026.12.07 07:36:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\PasswordConfig.java. Using fallback presentation compiler.
+2026.12.07 07:36:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\dto\PageResult.java. Using fallback presentation compiler.
+Dec 07, 2026 7:36:54 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 15
+2026.12.07 07:36:54 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\dto\PageResult.java. Using fallback presentation compiler.
+2026.12.07 07:36:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\dto\PageResult.java. Using fallback presentation compiler.
+2026.12.07 07:36:59 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\ImageRepository.java. Using fallback presentation compiler.
+2026.12.07 07:36:59 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\ImageRepository.java. Using fallback presentation compiler.
+Dec 07, 2026 7:36:59 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 22
+2026.12.07 07:36:59 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\ImageRepository.java. Using fallback presentation compiler.
+2026.12.07 07:37:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\TagRepository.java. Using fallback presentation compiler.
+2026.12.07 07:37:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\TagRepository.java. Using fallback presentation compiler.
+2026.12.07 07:37:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\TagRepository.java. Using fallback presentation compiler.
+Dec 07, 2026 7:37:01 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 29
+2026.12.07 07:37:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\TagRepository.java. Using fallback presentation compiler.
+2026.12.07 07:37:10 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\ImageRepository.java. Using fallback presentation compiler.
+Dec 07, 2026 7:37:10 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 50
+2026.12.07 07:37:10 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\ImageRepository.java
+2026.12.07 07:37:10 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\ImageRepository.java. Using fallback presentation compiler.
+2026.12.07 07:37:10 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\ImageRepository.java. Using fallback presentation compiler.
+2026.12.07 07:37:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.07 07:37:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.07 07:37:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.07 07:37:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\service\ImageService.java. Using fallback presentation compiler.
+Dec 07, 2026 7:37:16 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 64
+2026.12.07 07:37:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\service\ImageService.java. Using fallback presentation compiler.
+2026.12.07 07:37:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\service\ImageService.java. Using fallback presentation compiler.
+2026.12.07 07:37:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\service\FileStorageService.java. Using fallback presentation compiler.
+Dec 07, 2026 7:37:17 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 70
+2026.12.07 07:37:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\service\FileStorageService.java. Using fallback presentation compiler.
+2026.12.07 07:37:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\service\FileStorageService.java. Using fallback presentation compiler.
+2026.12.07 07:37:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\service\AuthService.java. Using fallback presentation compiler.
+2026.12.07 07:37:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\service\AuthService.java. Using fallback presentation compiler.
+2026.12.07 07:37:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\service\AuthService.java. Using fallback presentation compiler.
+2026.12.07 07:39:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\config\PasswordConfig.java. Using fallback presentation compiler.
+2026.12.07 07:39:54 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\dto\PageResult.java. Using fallback presentation compiler.
+2026.12.07 07:39:59 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\ImageRepository.java. Using fallback presentation compiler.
+2026.12.07 07:40:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\TagRepository.java. Using fallback presentation compiler.
+2026.12.07 07:40:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\repository\UserRepository.java. Using fallback presentation compiler.
+2026.12.07 07:40:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\service\ImageService.java. Using fallback presentation compiler.
+2026.12.07 07:40:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\service\FileStorageService.java. Using fallback presentation compiler.
+2026.12.07 07:40:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\service\AuthService.java. Using fallback presentation compiler.
+Dec 08, 2026 4:15:10 AM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+2026.12.08 08:24:06 INFO  Shutting down server
+2026.12.08 08:24:06 INFO  Memory monitor stopped
+2026.12.08 08:24:06 INFO  shutting down Metals
+2026.12.08 08:24:06 INFO  Exiting server
+2026.12.08 08:24:06 ERROR Unexpected error initializing server: 
+org.eclipse.lsp4j.jsonrpc.ResponseErrorException: Request window/showMessageRequest failed with message: Canceled
+	at org.eclipse.lsp4j.jsonrpc.RemoteEndpoint.handleResponse(RemoteEndpoint.java:214)
+	at org.eclipse.lsp4j.jsonrpc.RemoteEndpoint.consume(RemoteEndpoint.java:198)
+	at org.eclipse.lsp4j.jsonrpc.json.StreamMessageProducer.handleMessage(StreamMessageProducer.java:189)
+	at org.eclipse.lsp4j.jsonrpc.json.StreamMessageProducer.listen(StreamMessageProducer.java:97)
+	at org.eclipse.lsp4j.jsonrpc.json.ConcurrentMessageProcessor.run(ConcurrentMessageProcessor.java:97)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.12.09 09:26:57 INFO  Started: Metals version 1.6.9 in folders 'D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26' for client Visual Studio Code 1.149.0.
+2026.12.09 09:26:57 INFO  Memory monitor started
+2026.12.09 09:26:59 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.09 09:26:59 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 09:27:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 09:29:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\AuthController.java. Using fallback presentation compiler.
+2026.12.09 09:29:44 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\ImageController.java. Using fallback presentation compiler.
+2026.12.09 10:08:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\PBW\Tubes\TubesPBW26\src\main\java\com\example\demo\controller\PageController.java. Using fallback presentation compiler.
+2026.12.09 14:05:11 INFO  Shutting down server
+2026.12.09 14:05:11 INFO  Memory monitor stopped
+2026.12.09 14:05:11 INFO  shutting down Metals
+2026.12.09 14:05:11 INFO  Exiting server
+2026.12.09 14:05:12 ERROR Unexpected error initializing server: 
+org.eclipse.lsp4j.jsonrpc.ResponseErrorException: Request window/showMessageRequest failed with message: Canceled
+	at org.eclipse.lsp4j.jsonrpc.RemoteEndpoint.handleResponse(RemoteEndpoint.java:214)
+	at org.eclipse.lsp4j.jsonrpc.RemoteEndpoint.consume(RemoteEndpoint.java:198)
+	at org.eclipse.lsp4j.jsonrpc.json.StreamMessageProducer.handleMessage(StreamMessageProducer.java:189)
+	at org.eclipse.lsp4j.jsonrpc.json.StreamMessageProducer.listen(StreamMessageProducer.java:97)
+	at org.eclipse.lsp4j.jsonrpc.json.ConcurrentMessageProcessor.run(ConcurrentMessageProcessor.java:97)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+

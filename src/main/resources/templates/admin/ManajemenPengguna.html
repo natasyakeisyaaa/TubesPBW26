@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Manajemen Pengguna</title>
-        <link rel="stylesheet" th:href="@{/ManajemenPengguna.css}">
+        <link rel="stylesheet" th:href="@{/adminManajemen.css}">
     </head>
 
     <body>
@@ -60,7 +60,7 @@
                     <div class="statCard">
                         <p>Total pengguna</p>
                         <div class="statContent">
-                            <h2>128</h2>
+                            <h2 th:text="'@' + ${pengguna.username}">128</h2>
                             <span>+12 bulan ini</span>
                         </div>
                     </div>
@@ -68,7 +68,7 @@
                     <div class="statCard">
                         <p>Memori dibagikan</p>
                         <div class="statContent">
-                            <h2>124</h2>
+                            <h2 th:text="${totalMemori ?: 0}">124</h2>
                             <span>Dari seluruh pengguna</span>
                         </div>
                     </div>
@@ -76,7 +76,7 @@
                     <div class="statCard">
                         <p>Tag tersedia</p>
                         <div class="statContent">
-                            <h2>24</h2>
+                            <h2 th:text="${totalTag ?: 0}">24</h2>
                             <span>Topik untuk berekspresi</span>
                         </div>
                     </div>
@@ -86,7 +86,10 @@
                 <div class="userContainer">
                     <div class="userHeader">
                         <h3>Daftar pengguna</h3>
-                        <p>128 pengguna terdaftar</p>
+                        <p>
+                            <span th:text="${totalPengguna ?: 0}">128</span>
+                            128 pengguna terdaftar
+                        </p>
                     </div>
 
                     <!-- PENCARIAN DAN PENGURUTAN -->
@@ -120,133 +123,69 @@
                             </thead>
 
                             <tbody>
-                                <tr>
-                                    <td class="username">@alyarahma</td>
-                                    <td>Alya Rahma</td>
-                                    <td>7</td>
+                                <tr th:each="pengguna : ${daftarPengguna}">
+                                    <td class="username"
+                                        th:text="'@' + ${pengguna.username}">
+                                        @alyarahma
+                                    </td>
+
+                                    <td th:text="${pengguna.fullName}">
+                                        Alya Rahma
+                                    </td>
+
+                                    <td th:text="${pengguna.jumlahMemori}">
+                                        7
+                                    </td>
+
                                     <td>
                                         <button
                                             class="delete-button"
                                             type="button"
-                                            data-nama="Alya Rahma"
-                                            data-username="@alyarahma"
-                                            data-memori="7"
-                                        >
+                                            th:data-id="${pengguna.id}"
+                                            th:data-nama="${pengguna.fullName}"
+                                            th:data-username="'@' + ${pengguna.username}"
+                                            th:data-memori="${pengguna.jumlahMemori}">
                                             Hapus
                                         </button>
                                     </td>
                                 </tr>
 
-                                <tr>
-                                    <td class="username">@bagasputra</td>
-                                    <td>Bagas Putra</td>
-                                    <td>6</td>
-                                    <td>
-                                        <button
-                                            class="delete-button"
-                                            type="button"
-                                            data-nama="Bagas Putra"
-                                            data-username="@bagasputra"
-                                            data-memori="6"
-                                        >
-                                            Hapus
-                                        </button>
+                                <tr th:if="${#lists.isEmpty(daftarPengguna)}">
+                                    <td colspan="4">
+                                        Belum ada pengguna terdaftar.
                                     </td>
                                 </tr>
-
-
-                                <tr>
-                                    <td class="username">@citraayu</td>
-                                    <td>Citra Ayu</td>
-                                    <td>4</td>
-                                    <td>
-                                        <button
-                                            class="delete-button"
-                                            type="button"
-                                            data-nama="Citra Ayu"
-                                            data-username="@citraayu"
-                                            data-memori="4"
-                                        >
-                                            Hapus
-                                        </button>
-                                    </td>
-                                </tr>
-
-
-                                <tr>
-                                    <td class="username">@dimassaputra</td>
-                                    <td>Dimas Saputra</td>
-                                    <td>9</td>
-                                    <td>
-                                        <button
-                                            class="delete-button"
-                                            type="button"
-                                            data-nama="Dimas Saputra"
-                                            data-username="@dimassaputra"
-                                            data-memori="9"
-                                        >
-                                            Hapus
-                                        </button>
-                                    </td>
-                                </tr>
-
-
-                                <tr>
-                                    <td class="username">@nadiaputri</td>
-                                    <td>Nadia Putri</td>
-                                    <td>18</td>
-                                    <td>
-                                        <button
-                                            class="delete-button"
-                                            type="button"
-                                            data-nama="Nadia Putri"
-                                            data-username="@nadiaputri"
-                                            data-memori="18"
-                                        >
-                                            Hapus
-                                        </button>
-                                    </td>
-                                </tr>
-
-
-                                <tr>
-                                    <td class="username">@rakapratama</td>
-                                    <td>Raka Pratama</td>
-                                    <td>12</td>
-                                    <td>
-                                        <button
-                                            class="delete-button"
-                                            type="button"
-                                            data-nama="Raka Pratama"
-                                            data-username="@rakapratama"
-                                            data-memori="12"
-                                        >
-                                            Hapus
-                                        </button>
-                                    </td>
-                                </tr>
-
                             </tbody>
-
                         </table>
 
                     </div>
 
                     <!-- PAGINATION -->
                     <div class="pagination">
-                        <p>1–6 dari 128 pengguna</p>
+                        <p>
+                            Halaman
+                            <span th:text="${halamanSaatIni ?: 1}">1</span>
+                            dari
+                            <span th:text="${totalHalaman ?: 1}">1</span>
+                        </p>
+
                         <div class="pageBtn">
-                            <button type="button">←</button>
-                            <button class="current-page" type="button">
+                            <a th:if="${halamanSaatIni > 1}"
+                            th:href="@{/admin/pengguna(page=${halamanSaatIni - 1})}">
+                                <button type="button">←</button>
+                            </a>
+
+                            <button class="current-page" type="button"
+                                    th:text="${halamanSaatIni ?: 1}">
                                 1
                             </button>
-                            <button type="button">2</button>
-                            <button type="button">3</button>
-                            <button type="button">...</button>
-                            <button type="button">→</button>
+
+                            <a th:if="${halamanSaatIni < totalHalaman}"
+                            th:href="@{/admin/pengguna(page=${halamanSaatIni + 1})}">
+                                <button type="button">→</button>
+                            </a>
                         </div>
                     </div>
-                </div>
 
                 <!-- PERINGATAN PENGHAPUSAN -->
                 <div class="hapusContainer">
