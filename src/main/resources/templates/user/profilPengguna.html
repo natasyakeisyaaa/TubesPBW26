@@ -48,7 +48,10 @@
             </div>
             <div th:unless="${#lists.isEmpty(gallery.items())}" class="card-grid">
                 <div class="card-content" th:each="content : ${gallery.items()}">
-                    <img th:src="@{/user/uploads/{file}(file=${content.imagePath})}" alt="memori">
+                    <!-- <img th:src="@{/user/uploads/{file}(file=${content.imagePath})}" alt="memori"> -->
+                    <div class="preview">
+                        <img th:src="@{/user/uploads/{file}(file=${content.imagePath})}" alt="memori" id="preview">    
+                    </div>
                     <div id="card-text">
                         <span th:text="${content.description}">Deskripsi</span>                    
                         <span th:text="${content.formattedUploadTime}">netizen date</span>
