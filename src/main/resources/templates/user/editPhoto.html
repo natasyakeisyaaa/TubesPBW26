@@ -19,21 +19,21 @@
 
                 <div class="infoHapusPopup">
                     <div class="popupPhoto">
-                        <img th:src="@{/assets/contoh.jpg}" alt="Foto memori">
+                        <img th:src="@{/user/uploads/{file}(file=${image.imagePath})}" alt="memori" id="previewImage">
                     </div>
 
                     <div>
-                        <p class="popupDeskripsi" th:text="${memori.deskripsi}">
-                            Sejenak berhenti, menikmati sunyi.
+                        <p class="popupDeskripsi" th:text="${image.description}">
+                            Deskripsi Memori
                         </p>
 
-                        <p class="popupNama" th:text="${memori.pengguna.nama}">
-                            Nadia Putri
+                        <p class="popupNama" th:text="${image.username}">
+                            Wombat
                         </p>
 
                         <div class="popupTags">
-                            <span th:each="tag : ${memori.tags}" th:text="${tag.nama}">
-                                sunset
+                            <span th:each="tag : ${image.tags}" th:text="${tag.name}">
+                                tags
                             </span>
                         </div>
                     </div>
@@ -48,7 +48,7 @@
                     Batal
                 </button>
 
-                <form th:action="@{/memori/hapus/{id}(id=${memori.id})}" method="post">
+                <form th:action="@{/user/gallery/{id}/delete(id=${image.id})}" method="post">
                     <button type="submit" id="konfirmasiHapus">
                         Hapus Memori
                     </button>
@@ -71,29 +71,26 @@
             Perbarui memori, deskripsi, atau tag kapan saja.
         </p>
 
-        <form method="post" enctype="multipart/form-data">
-
+        <form th:action="@{/user/gallery/{id}/edit(id=${image.id})}" method="post" enctype="multipart/form-data">
             <main>
-
-
                 <div class="kiri">
 
                     <div class="pilih-memori">
                         <h3>Memori saat ini</h3>
 
                         <div class="preview">
-                            <img id="previewImage" alt="Preview foto" hidden>
-                            <span id="previewText">Belum ada foto yang dipilih</span>
+                            <img th:src="@{/user/uploads/{file}(file=${image.imagePath})}" alt="memori"
+                                id="previewImage">
                         </div>
 
-                        <p id="fileName">Nama file</p>
+                        <p id="fileName" th:text="${image.imagePath}">Nama file</p>
 
                         <div class="upload-area">
                             <label for="uploadPhoto" class="upload-button">
                                 Ganti memori
                             </label>
 
-                            <input type="file" name="uploadPhoto" id="uploadPhoto" accept=".jpg,.png" hidden>
+                            <input type="file" name="file" id="uploadPhoto" accept=".jpg,.png" hidden>
 
                             <span>JPG atau PNG, maksimal 10 MB</span>
                         </div>
@@ -119,12 +116,12 @@
                             Deskripsi memori *
                         </label>
 
-                        <textarea name="deskripsiMemori" id="deskripsiMemori" maxlength="120"
-                            placeholder="Ceritakan momenmu"></textarea>
+                        <textarea name="description" id="deskripsiMemori" maxlength="120"
+                            placeholder="Ceritakan momenmu" th:text="${editForm.description}"></textarea>
 
                         <div class="description-info">
                             <span>Ceritakan momenmu, maksimal 120 karakter.</span>
-                            <span id="charCount">0 / 120</span>
+                            <span id="charCount"></span>
                         </div>
 
                         <div class="tag-section">
@@ -136,6 +133,7 @@
 
                             <div class="selected-tags" id="selectedTags">
                                 <span class="tag-placeholder">Tag terpilih akan ditampilkan disini</span>
+                                <span id="checkedTags"></span>
                             </div>
 
                             <div class="tag-options">
@@ -143,28 +141,18 @@
                                 <input type="text" id="searchTag" placeholder="Cari tag">
 
                                 <div class="tag-list">
+                                    <label class="tag-option" th:each="tag : ${tags}">
 
-                                    <label class="tag-option">
-                                        <input type="checkbox" name="tags" value="sunset">
-                                        <span>sunset</span>
+                                        <input type="checkbox" name="tagIds" th:value="${tag.id}"
+                                            th:checked="${editForm.tagIds.contains(tag.id)}">
+
+                                        <span th:text="${tag.name}">
+                                            tags
+                                        </span>
+
                                     </label>
-
-                                    <label class="tag-option">
-                                        <input type="checkbox" name="tags" value="vacation">
-                                        <span>vacation</span>
-                                    </label>
-
-                                    <label class="tag-option">
-                                        <input type="checkbox" name="tags" value="nature">
-                                        <span>nature</span>
-                                    </label>
-
-                                    <label class="tag-option">
-                                        <input type="checkbox" name="tags" value="travel">
-                                        <span>travel</span>
-                                    </label>
-
                                 </div>
+                                <p id="tagWarning" hidden></p>
                             </div>
                         </div>
 
