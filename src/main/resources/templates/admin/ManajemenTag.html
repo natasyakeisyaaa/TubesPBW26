@@ -11,7 +11,7 @@
         <div class="container">
             <!-- SIDEBAR -->
             <aside class="sidebar">
-                <a class="logo" th:href="@{/admin/dashboard}">
+                <a class="logo" th:href="@{/admin/pengguna}">
                     <img th:src="@{/assets/logo.png}" alt="Logo">
                     <span>memorie</span>
                 </a>
@@ -27,7 +27,7 @@
 
                         <span>Tag &amp; statistik</span>
                     </a>
-                    <a class="backBtn">
+                    <a class="backBtn" th:href="@{/user/dashboard}">
                         <img th:src="@{/assets/panah_kiri.png}" alt="">
                         <span>Kembali ke galeri</span>
                     </a>
@@ -56,7 +56,6 @@
                 <section class="tagOverview">
                     <div class="chartCard">
                         <h3>Tag paling banyak digunakan</h3>
-                        <p>Jumlah memori per tag · seluruh waktu</p>
 
                         <div class="chart">
                             <div class="chartItem"
@@ -115,21 +114,19 @@
                     </div>
 
                     <!-- PENCARIAN DAN SORTING -->
-                    <div class="searchBar">
-                        <input
-                            type="text"
-                            id="cariTag"
-                            placeholder="⌕  Cari nama tag..."
-                            aria-label="Cari tag"
-                        >
-                        <button class="sortBtn" type="button">
-                            Tag: A-Z 
+                    <form class="searchBar" th:action="@{/admin/tag}" method="get">
+                        <input type="hidden" name="dir" th:value="${dir}">
+                        <input type="text" id="cariTag" name="keyword" th:value="${keyword}" placeholder="⌕  Cari nama tag..."
+                            aria-label="Cari tag">
+                        <a class="sortBtn" style="text-decoration: none;"
+                            th:href="@{/admin/tag(keyword=${#strings.isEmpty(keyword) ? null : keyword}, dir=${dir == 'asc' ? 'desc' : 'asc'})}">
+                            <span th:text="${dir == 'desc' ? 'Tag: Z-A' : 'Tag: A-Z'}">Tag: A-Z</span>
                             <img th:src="@{/assets/panah_sort.png}" alt="Urutkan">
-                        </button>
+                        </a>
                         <button class="addTagBtn" type="button" id="bukaTambah">
                             + Tambah tag
                         </button>
-                    </div>
+                    </form>
 
                     <!-- TABEL -->
                     <div class="table-container">
@@ -176,27 +173,15 @@
                 <!-- PAGINATION -->
                 <div class="pagination">
                     <p>
-                        <span th:text="${awalData ?: 0}">1</span>–<span
-                            th:text="${akhirData ?: 0}">4</span>
+                        <span th:text="${awalData ?: 0}">1</span>–<span th:text="${akhirData ?: 0}">4</span>
                         dari
-                        <span th:text="${totalTag ?: 0}">24</span> tag
+                        <span th:text="${totalTagFiltered ?: 0}">24</span> tag
                     </p>
-
+                
                     <div class="pageBtn">
-                        <a th:if="${halamanSaatIni > 1}"
-                        th:href="@{/admin/tag(page=${halamanSaatIni - 1})}">
-                            ←
-                        </a>
-
-                        <button class="current-page" type="button"
-                                th:text="${halamanSaatIni ?: 1}">
-                            1
-                        </button>
-
-                        <a th:if="${halamanSaatIni < totalHalaman}"
-                        th:href="@{/admin/tag(page=${halamanSaatIni + 1})}">
-                            →
-                        </a>
+                        <a th:if="${halamanSaatIni > 1}" th:href="@{/admin/tag(keyword=${#strings.isEmpty(keyword) ? null : keyword}, dir=${dir}, page=${halamanSaatIni - 1})}">←</a>
+                        <button class="current-page" type="button" th:text="${halamanSaatIni ?: 1}">1</button>
+                        <a th:if="${halamanSaatIni < totalHalaman}" th:href="@{/admin/tag(keyword=${#strings.isEmpty(keyword) ? null : keyword}, dir=${dir}, page=${halamanSaatIni + 1})}">→</a>
                     </div>
                 </div>
 
@@ -218,73 +203,45 @@
                     <p>KONFIRMASI PENGHAPUSAN</p>
                     <button type="button" class="tutupPopup" id="tutupHapus">×</button>
                 </div>
+
                 <h2 id="judulHapus">Hapus tag "sunset"?</h2>
-                <p class="deskripsiPopup">
-                    Tag ini akan dilepas dari semua memori terkait.
-                </p>
+                <p class="deskripsiPopup">Tag ini akan dilepas dari semua memori terkait.</p>
+
                 <div class="infoPenghapusan">
-                    <h3>
-                        <span id="memoriHapus">48</span> memori tetap tersimpan
-                    </h3>
-
-                    <p>
-                        Hanya tag yang dihapus. Memori tidak akan terhapus
-                        dan tetap tersedia di galeri.
-                    </p>
+                    <h3><span id="memoriHapus">48</span> memori tetap tersimpan</h3>
+                    <p>Hanya tag yang dihapus. Memori tidak akan terhapus dan tetap tersedia di galeri.</p>
                 </div>
 
-                <div class="tombolPopup">
-                    <button type="button" class="batalPopup" id="batalHapus">
-                        Batal
-                    </button>
-
-                    <button type="button" class="konfirmasiHapus" id="konfirmasiHapus">
-                        Hapus tag
-                    </button>
-                </div>
+                <form id="formHapusTag" method="post" class="tombolPopup">
+                    <button type="button" class="batalPopup" id="batalHapus">Batal</button>
+                    <button type="submit" class="konfirmasiHapus" id="konfirmasiHapus">Hapus tag</button>
+                </form>
             </div>
         </div>
 
         <!-- POP-UP TAMBAH TAG -->
-        <div class="popupTambah" id="popupTambah">
+        <div class="popupTambah" id="popupTambah" th:classappend="${addError != null} ? ' aktif' : ''">
             <div class="isiPopup">
                 <div class="headerPopup">
                     <p>TAG BARU</p>
                     <button type="button" class="tutupPopup" id="tutupTambah">×</button>
                 </div>
                 <h2>Tambahkan tag</h2>
-                <p class="deskripsiPopup">
-                    Buat topik baru untuk memori di komunitas.
-                </p>
+                <p class="deskripsiPopup">Buat topik baru untuk memori di komunitas.</p>
 
-                <div class="formTag">
-                    <label for="namaTag">Nama tag</label>
-                    <input
-                        type="text"
-                        id="namaTag"
-                        placeholder="Masukkan nama tag"
-                    >
-                    <p class="pesanError" id="pesanError">
-                        Tag sudah ada. Gunakan nama yang berbeda.
-                    </p>
-                    <p class="petunjukTag">
-                        Nama tag harus unik, tanpa tanda #.
-                    </p>
-                </div>
+                <form th:action="@{/admin/tag}" method="post">
+                    <div class="formTag">
+                        <label for="namaTag">Nama tag</label>
+                        <input type="text" id="namaTag" name="nama" th:value="${oldTagName}" placeholder="Masukkan nama tag">
+                        <p class="pesanError" id="pesanError" th:classappend="${addError != null} ? ' tampil' : ''" th:text="${addError}">Tag sudah ada. Gunakan nama yang berbeda.</p>
+                        <p class="petunjukTag">Nama tag harus unik, tanpa tanda #.</p>
+                    </div>
 
-                <div class="tombolPopup">
-                    <button type="button" class="batalPopup" id="batalTambah">
-                        Batal
-                    </button>
-                    <button
-                        type="button"
-                        class="konfirmasiTambah"
-                        id="konfirmasiTambah"
-                        disabled
-                    >
-                        Tambah tag
-                    </button>
-                </div>
+                    <div class="tombolPopup">
+                        <button type="button" class="batalPopup" id="batalTambah">Batal</button>
+                        <button type="submit" class="konfirmasiTambah" id="konfirmasiTambah" th:disabled="${#strings.isEmpty(oldTagName)}">Tambah tag</button>
+                    </div>
+                </form>
             </div>
         </div>
         <script th:src="@{/ManajemenTag.js}"></script>

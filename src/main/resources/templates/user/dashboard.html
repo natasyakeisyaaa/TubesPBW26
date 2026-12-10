@@ -46,7 +46,7 @@
                     <img th:src="@{/user/uploads/{file}(file=${content.imagePath})}" alt="memori">
                     <div id="card-text">
                         <span th:text="${content.description}">Deskripsi</span>                    
-                        <span th:text="|${content.username}  -  ${content.uploadedAt}|">netizen date</span> 
+                        <span th:text="|${content.username}  -  ${content.formattedUploadTime}|">netizen date</span>
                         <span id="card-row3">
                             <span id="tags-content">
                                 <span id="tags" th:each="tag : ${content.tags}">

@@ -11,14 +11,4 @@ public class PageController {
     public String home() {
         return "general/homepage";
     }
-    
-    @GetMapping("/admin/pengguna")
-    public String adminDash() {
-        return "admin/ManajemenPengguna";
-    }
-
-     @GetMapping("/admin/tag")
-    public String adminTag() {
-        return "admin/ManajemenTag";
-    }
 }

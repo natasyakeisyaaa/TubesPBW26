@@ -1,6 +1,8 @@
 package com.example.demo.dto;
 
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,4 +28,8 @@ public class ImageView {
     
     @Builder.Default
     private List<Tag> tags = new ArrayList<>();
+
+    public String getFormattedUploadTime() {
+        return uploadedAt.atZoneSameInstant(ZoneId.of("Asia/Jakarta")).format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+    }
 }

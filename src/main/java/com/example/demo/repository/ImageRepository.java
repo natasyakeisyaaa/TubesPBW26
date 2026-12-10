@@ -156,6 +156,13 @@ public class ImageRepository {
         return new Filter(where, params);
     }
 
+    public List<String> findImagePathsByUserId(Long userId) {
+        return db.sql("SELECT image_path FROM Images WHERE user_id = :userId")
+            .param("userId", userId)
+            .query(String.class)
+            .list();
+    }
+
     private record Filter(String where, Map<String, Object> params) {}
     private record ImageTagRow(Long imageId, Long id, String name) {}
 }

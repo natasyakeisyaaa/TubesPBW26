@@ -51,7 +51,7 @@
                     <img th:src="@{/user/uploads/{file}(file=${content.imagePath})}" alt="memori">
                     <div id="card-text">
                         <span th:text="${content.description}">Deskripsi</span>                    
-                        <span th:text="${content.uploadedAt}">netizen date</span> 
+                        <span th:text="${content.formattedUploadTime}">netizen date</span>
                         <span id="card-row3">
                             <span id="tags-content">
                                 <span id="tags" th:each="tag : ${content.tags}">
@@ -68,10 +68,8 @@
         <footer>
              <p id="pagination">
                 <span th:text="'Page ' + ${gallery.page()} + ' / ' + ${gallery.totalPages()}"></span>
-                <a th:if="${gallery.hasPrevious()}"
-                    th:href="@{/user/dashboard(keyword=${#strings.isEmpty(keyword) ? null : keyword}, tagIds=${#lists.isEmpty(selectedTagIds) ? null : selectedTagIds}, page=${gallery.page() - 1})}">Previous</a>
-                <a th:if="${gallery.hasNext()}"
-                    th:href="@{/user/dashboard(keyword=${#strings.isEmpty(keyword) ? null : keyword}, tagIds=${#lists.isEmpty(selectedTagIds) ? null : selectedTagIds}, page=${gallery.page()+ 1})}">Next</a>
+                <a th:if="${gallery.hasPrevious()}" th:href="@{/user/gallery/{idUser}(idUser=${user.id}, keyword=${#strings.isEmpty(keyword) ? null : keyword}, tagIds=${#lists.isEmpty(selectedTagIds) ? null : selectedTagIds}, page=${gallery.page() - 1})}">Previous</a>
+                <a th:if="${gallery.hasNext()}" th:href="@{/user/gallery/{idUser}(idUser=${user.id}, keyword=${#strings.isEmpty(keyword) ? null : keyword}, tagIds=${#lists.isEmpty(selectedTagIds) ? null : selectedTagIds}, page=${gallery.page() + 1})}">Next</a>
             </p>
         </footer>
     </body>

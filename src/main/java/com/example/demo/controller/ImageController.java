@@ -53,7 +53,7 @@ public class ImageController {
     public String userGallery(@RequestParam(required = false) String keyword, @RequestParam(required = false) List<Long> tagIds, @RequestParam(defaultValue = "1") int page, @PathVariable Long idUser, HttpSession session, Model model) {
         SessionUser sessionUser = getSessionUser(session);
         if (sessionUser == null) {
-            return "redirect:login/";
+            return "redirect:login";
         }
         if (sessionUser.id().equals(idUser)) {
             return "redirect:/user/gallery";

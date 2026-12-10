@@ -1,10 +1,14 @@
 package com.example.demo.repository;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import com.example.demo.dto.UserView;
 import com.example.demo.model.User;
 
 import lombok.RequiredArgsConstructor;
@@ -27,7 +31,7 @@ public class UserRepository {
     }
 
     /**
-     * Method untuk mencari user berdasarkan username
+     * Method untuk mencari user berdasarkan id
      * @param id
      * @return {@code Optional<User>} yang berisi user jika ditemukan, {@code Optional.empty()} jika tidak ditemukan.
      */
@@ -54,5 +58,53 @@ public class UserRepository {
                 .single();
 
         return userId;
+    }
+
+    public List<UserView> findUsers(String keyword, String sortBy, String dir, int limit, int offset) {
+        Map<String, Object> params = new HashMap<>();
+        String where = "WHERE u.role = 'USER' "; // filter admin
+        
+        if (keyword != null && !keyword.isBlank()) {
+            params.put("keyword", "%" + keyword.trim() + "%");
+            where += "AND (u.username ILIKE :keyword OR u.full_name ILIKE :keyword) ";
+        }
+
+        String sortCol = "fullName".equalsIgnoreCase(sortBy) ? "LOWER(u.full_name)" : "LOWER(u.username)";
+        String direction = "desc".equalsIgnoreCase(dir) ? "DESC" : "ASC";
+
+        String sql = "SELECT u.id, u.username, u.full_name, COUNT(i.id) AS jumlah_memori FROM Users u LEFT JOIN Images i ON i.user_id = u.id "
+            + where
+            + "GROUP BY u.id, u.username, u.full_name ORDER BY " 
+            + sortCol + " "
+            + direction + ", u.id "
+            + direction + " LIMIT :limit OFFSET :offset";
+        
+        return db.sql(sql)
+            .params(params)
+            .param("limit", limit)
+            .param("offset", offset)
+            .query(UserView.class)
+            .list();
+    }
+
+    public long countUsers(String keyword) {
+        Map<String, Object> params = new HashMap<>();
+        String where = "WHERE u.role = 'USER' ";
+
+        if (keyword != null && !keyword.isBlank()) {
+            params.put("keyword", "%" + keyword.trim() + "%");
+            where += "AND (u.username ILIKE :keyword OR u.full_name ILIKE :keyword)";
+        }
+
+        return db.sql("SELECT COUNT(*) FROM Users u " + where)
+            .params(params)
+            .query(Long.class)
+            .single();
+    }
+
+    public int deleteById(Long id) {
+        return db.sql("DELETE FROM Users WHERE id = :id AND role = 'USER'")
+            .param("id", id)
+            .update();
     }
 }

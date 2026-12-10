@@ -28,7 +28,7 @@
                         <span>Tag &amp; statistik</span>
                     </a>
 
-                    <a class="backBtn">
+                    <a class="backBtn" th:href="@{/user/dashboard}">
                         <img th:src="@{/assets/panah_kiri.png}" alt="">
                         <span>Kembali ke galeri</span>
                     </a>
@@ -70,14 +70,6 @@
                             <span>Dari seluruh pengguna</span>
                         </div>
                     </div>
-
-                    <div class="statCard">
-                        <p>Tag tersedia</p>
-                        <div class="statContent">
-                            <h2 th:text="${totalTag ?: 0}">24</h2>
-                            <span>Topik untuk berekspresi</span>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- DAFTAR PENGGUNA -->
@@ -85,28 +77,25 @@
                     <div class="userHeader">
                         <h3>Daftar pengguna</h3>
                         <p>
-                            <span text="">128</span>
+                            <span th:text="${totalPenggunaFiltered ?: 0}">0</span>
                             pengguna terdaftar
                         </p>
                     </div>
 
                     <!-- PENCARIAN DAN PENGURUTAN -->
-                    <div class="searchBar">
-                        <input
-                            type="text"
-                            placeholder="⌕  Cari username atau nama lengkap..."
-                        >
-
-                        <button class="sortBtn" type="button">
-                            Username: A-Z
+                    <form class="searchBar" th:action="@{/admin/pengguna}" method="get">
+                        <input type="hidden" name="sortBy" th:value="${sortBy}">
+                        <input type="hidden" name="dir" th:value="${dir}">
+                        <input type="text" name="keyword" th:value="${keyword}" placeholder="⌕  Cari username atau nama lengkap...">
+                        <a class="sortBtn" style="text-decoration: none;" th:href="@{/admin/pengguna(keyword=${#strings.isEmpty(keyword) ? null : keyword}, sortBy='username', dir=${sortBy == 'username' and dir == 'asc' ? 'desc' : 'asc'})}">
+                            <span th:text="${sortBy == 'username' and dir == 'desc' ? 'Username: Z-A' : 'Username: A-Z'}">Username: A-Z</span>
                             <img th:src="@{/assets/panah_sort.png}" alt="Urutkan">
-                        </button>
-
-                        <button class="sortBtn" type="button">
-                            Nama Lengkap: A-Z
+                        </a>
+                        <a class="sortBtn" style="text-decoration: none;" th:href="@{/admin/pengguna(keyword=${#strings.isEmpty(keyword) ? null : keyword}, sortBy='fullName', dir=${sortBy == 'fullName' and dir == 'asc' ? 'desc' : 'asc'})}">
+                            <span th:text="${sortBy == 'fullName' and dir == 'desc' ? 'Nama Lengkap: Z-A' : 'Nama Lengkap: A-Z'}">Nama Lengkap: A-Z</span>
                             <img th:src="@{/assets/panah_sort.png}" alt="Urutkan">
-                        </button>
-                    </div>
+                        </a>
+                    </form>
 
                     <!-- TABEL -->
                     <div class="table-container">
@@ -121,23 +110,6 @@
                             </thead>
 
                             <tbody>
-                                <tr>
-                                    <td class="username">@rakapratama</td>
-                                    <td>Raka Pratama</td>
-                                    <td>12</td>
-                                    <td>
-                                        <button
-                                            class="delete-button"
-                                            type="button"
-                                            data-id="1"
-                                            data-nama="Raka Pratama"
-                                            data-username="@rakapratama"
-                                            data-memori="12">
-                                            Hapus
-                                        </button>
-                                    </td>
-                                </tr>
-
                                 <tr th:each="pengguna : ${daftarPengguna}">
                                     <td class="username"
                                         th:text="'@' + ${pengguna.username}">
@@ -155,6 +127,7 @@
                                             th:data-nama="${pengguna.fullName}"
                                             th:data-username="'@' + ${pengguna.username}"
                                             th:data-memori="${pengguna.jumlahMemori}">
+                                            Hapus
                                         </button>
                                     </td>
                                 </tr>
@@ -179,18 +152,11 @@
                         </p>
 
                         <div class="pageBtn">
-                            <a th:if="${halamanSaatIni > 1}"
-                            th:href="@{/admin/pengguna(page=${halamanSaatIni - 1})}">
+                            <a th:if="${halamanSaatIni > 1}" th:href="@{/admin/pengguna(keyword=${#strings.isEmpty(keyword) ? null : keyword}, sortBy=${sortBy}, dir=${dir}, page=${halamanSaatIni - 1})}">
                                 <button type="button">←</button>
                             </a>
-
-                            <button class="current-page" type="button"
-                                    th:text="${halamanSaatIni ?: 1}">
-                                1
-                            </button>
-
-                            <a th:if="${halamanSaatIni < totalHalaman}"
-                            th:href="@{/admin/pengguna(page=${halamanSaatIni + 1})}">
+                            <button class="current-page" type="button" th:text="${halamanSaatIni ?: 1}">1</button>
+                            <a th:if="${halamanSaatIni < totalHalaman}" th:href="@{/admin/pengguna(keyword=${#strings.isEmpty(keyword) ? null : keyword}, sortBy=${sortBy}, dir=${dir}, page=${halamanSaatIni + 1})}">
                                 <button type="button">→</button>
                             </a>
                         </div>
@@ -240,15 +206,10 @@
                     </p>
                 </div>
 
-                <div class="tombolPopup">
-                    <button id="batalPopup" type="button">
-                        Batal
-                    </button>
-
-                    <button id="konfirmasiPopup" type="button">
-                        Hapus pengguna
-                    </button>
-                </div>
+                <form id="formHapusPengguna" method="post" class="tombolPopup">
+                    <button id="batalPopup" type="button">Batal</button>
+                    <button id="konfirmasiPopup" type="submit">Hapus pengguna</button>
+                </form>
             </div>
         </div>
         <script th:src="@{/ManajemenPengguna.js}"></script>
