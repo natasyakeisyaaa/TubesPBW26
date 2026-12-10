@@ -41,7 +41,7 @@
                         <span>Pilih Tag yang Anda cari</span>
                     </button>
 
-                    <div class="dropdown-tags hidden">
+                    <div class="dropdown-tags" hidden>
                         <span th:each="tag : ${tags}">
                             <label class="tags-list">
                                 <input type="checkbox" name="tagIds" th:value="${tag.id}"
@@ -76,7 +76,7 @@
                         Deskripsi
                     </span>
 
-                    <span th:text="|${content.fullName} - ${content.formattedUploadTime}|">
+                    <span th:text="|${content.fullName} ~ ${content.formattedUploadTime}|">
                         Nama pengguna - tanggal
                     </span>
 

@@ -9,7 +9,7 @@ const tagView = chosenTagContainer.querySelector('span#singleChekedTag');
 
 tagBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    dropdownListTag.classList.remove('hidden');
+    dropdownListTag.hidden=false;
 });
 
 dropdownListTag.addEventListener('click', (e)=>{
@@ -17,7 +17,7 @@ dropdownListTag.addEventListener('click', (e)=>{
 });
 
 document.addEventListener('click', () => {
-    dropdownListTag.classList.add('hidden');
+    dropdownListTag.hidden=true;
 });
 
 function tampilkanTagTerpilih() {
