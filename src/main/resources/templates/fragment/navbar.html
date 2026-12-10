@@ -28,9 +28,16 @@
                 }
             }
             .header-action {
-                a {
+                display: flex;
+                flex-direction: row;
+                gap : 15px;
+                align-items: center;
+                a, button {
+                    border: 0;
+                    background-color: white;
+                    text-decoration: none;
+                    font-size: 20px;
                     color:#71756F;
-                    margin-right: 30px;
                 }
                 a.active {
                     background-color: #F5E9E7;
@@ -60,6 +67,9 @@
                th:classappend="${activePage=='jelajahi'} ? 'active' : ''">Jelajahi</a>
             <a id="galeri-saya" th:href="@{/user/gallery}"
                th:classappend="${activePage=='profil'} ? 'active' : ''">Galeri saya</a>
+            <form th:action="@{/logout}" method="post">
+                <button class="logout" type="submit">Keluar</button>
+            </form>
         </div>
         <div class="unggah-memori">
             <a id="tambah_memori" th:href="@{/user/upload}">+ Unggah Memori</a>
