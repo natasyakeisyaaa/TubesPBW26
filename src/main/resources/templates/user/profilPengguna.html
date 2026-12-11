@@ -30,7 +30,7 @@
                         <button type="button" id="dropdown-btn">
                             <span>Pilih Tag yang Anda cari</span>
                         </button>
-                        <div class="dropdown-tags hidden">
+                        <div class="dropdown-tags" hidden>
                             <span th:each="tag : ${tags}">
                                 <label class="tags-list">
                                     <input type="checkbox" name="tagIds" th:value="${tag.id}" th:checked="${#lists.contains(selectedTagIds, tag.id)}">
@@ -48,7 +48,6 @@
             </div>
             <div th:unless="${#lists.isEmpty(gallery.items())}" class="card-grid">
                 <div class="card-content" th:each="content : ${gallery.items()}">
-                    <!-- <img th:src="@{/user/uploads/{file}(file=${content.imagePath})}" alt="memori"> -->
                     <div class="preview">
                         <img th:src="@{/user/uploads/{file}(file=${content.imagePath})}" alt="memori" id="preview">    
                     </div>

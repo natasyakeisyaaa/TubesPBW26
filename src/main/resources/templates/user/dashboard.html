@@ -25,7 +25,7 @@
                         <button type="button" id="dropdown-btn">
                             <span>Pilih Tag yang Anda cari</span>
                         </button>
-                        <div class="dropdown-tags hidden">
+                        <div class="dropdown-tags" hidden>
                             <span th:each="tag : ${tags}">
                                 <label class="tags-list">
                                     <input type="checkbox" name="tagIds" th:value="${tag.id}" th:checked="${#lists.contains(selectedTagIds, tag.id)}">
@@ -48,7 +48,7 @@
                     </div>
                     <div id="card-text">
                         <span th:text="${content.description}">Deskripsi</span>                    
-                        <span th:text="|${content.username}  -  ${content.formattedUploadTime}|">netizen date</span>
+                        <span th:text="|${content.username}  ~  ${content.formattedUploadTime}|">netizen date</span>
                         <span id="card-row3">
                             <span id="tags-content">
                                 <span id="tags" th:each="tag : ${content.tags}">

@@ -225,6 +225,8 @@ textarea {
     grid-template-columns: 1fr 1fr;
     gap: 20px;
     padding: 8px 0;
+    max-height: 100px;
+    overflow-y: scroll;
 }
 
 .tag-option {
@@ -288,8 +290,14 @@ textarea {
     background-color: #e8e8e8;
 }
 
-span.checkedTags {
-  display: inline-flex;
-  align-items: center;
-  column-gap: 8px;
+#checkedTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#tagWarning {
+    color: red;
+    font-size: 13px;
+    margin-top: 5px;
 }

@@ -186,13 +186,16 @@ textarea {
 }
 
 .selected-tags {
-    min-height: 52px;
-    background-color: #FAF8F6;
-    border-radius: 9px;
     display: flex;
-    align-items: center;
-    padding: 10px 12px;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.singleTagChosen {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background-color: #e8e8e8;
 }
 
 .tag-placeholder {
@@ -222,6 +225,8 @@ textarea {
     grid-template-columns: 1fr 1fr;
     gap: 20px;
     padding: 8px 0;
+    max-height: 100px;
+    overflow-y: scroll;
 }
 
 .tag-option {
@@ -388,4 +393,16 @@ textarea {
 #konfirmasiHapus {
     background-color: #A74343;
     color: white;
+}
+
+#checkedTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#tagWarning {
+    color: red;
+    font-size: 13px;
+    margin-top: 5px;
 }
