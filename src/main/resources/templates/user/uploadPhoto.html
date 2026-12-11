@@ -22,7 +22,7 @@
             Unggah sebuah momen dan temukan orang yang terinspirasi olehnya.
         </p>
 
-        <form th:action="@{/user/upload}" method="post" enctype="multipart/form-data">
+        <form id="uploadForm" th:action="@{/user/upload}" method="post" enctype="multipart/form-data">
 
             <main>
 
@@ -43,11 +43,11 @@
                                 Pilih memori lain
                             </label>
 
-                            <input type="file" name="file" id="uploadPhoto" accept="image/jpeg,image/png" required
-                                hidden>
+                            <input type="file" name="file" id="uploadPhoto" accept="image/jpeg,image/png" hidden>
 
                             <span>JPG atau PNG, maksimal 10 MB</span>
                         </div>
+                            <p id="fileWarning" hidden></p>
                     </div>
 
                     <div class="share-info">
@@ -77,7 +77,7 @@
                             <span>Ceritakan momenmu, maksimal 120 karakter.</span>
                             <span id="charCount">0 / 120</span>
                         </div>
-
+                        <p id="descWarning" hidden></p>
 
                         <div class="tag-section">
 
@@ -123,101 +123,116 @@
 </body>
 
 <script>
-    const uploadInput = document.getElementById('uploadPhoto');
-    const previewImage = document.getElementById('previewImage');
-    const previewText = document.getElementById('previewText');
-    const fileName = document.getElementById('fileName');
+const uploadInput = document.getElementById('uploadPhoto');
+const previewImage = document.getElementById('previewImage');
+const previewText = document.getElementById('previewText');
+const fileName = document.getElementById('fileName');
+const description = document.getElementById('deskripsiMemori');
+const charCount = document.getElementById('charCount');
+const checkboxes = document.querySelectorAll('input[name="tagIds"]');
+const chosenTagContainer = document.getElementById('checkedTags');
+const holder = document.querySelector('.tag-placeholder');
+const tagWarning = document.getElementById('tagWarning');
+const editForm = document.getElementById('uploadForm');
 
-    uploadInput.addEventListener('change', function () {
-        const file = this.files[0];
+uploadInput.addEventListener('change', function () {
+    const file = this.files[0];
+    previewImage.hidden = !file;
+    previewText.hidden = !!file;
+    fileName.textContent = file ? file.name : '';
+    if (file) previewImage.src = URL.createObjectURL(file);
+});
 
-        if (file) {
-            const imageURL = URL.createObjectURL(file);
+description.addEventListener('input', function () { 
+    charCount.textContent = this.value.length + ' / 120'; 
+    if (this.value.length >= 120) { 
+        charCount.classList.add('limit-reached'); 
+    } 
+    else { 
+        charCount.classList.remove('limit-reached'); 
+    } 
+});
 
-            previewImage.src = imageURL;
-            previewImage.hidden = false;
-            previewText.hidden = true;
+function tampilkanWarning(pesan) {
+    tagWarning.textContent = pesan;
+    tagWarning.hidden = false;
+}
 
-            fileName.textContent = file.name;
-        } 
-        else {
-            previewImage.hidden = true;
-            previewText.hidden = false;
-            fileName.textContent = '';
-        }
+function sembunyikanWarning() {
+    tagWarning.textContent = '';
+    tagWarning.hidden = true;
+}
+
+function tagTerpilih() {
+    return Array.from(checkboxes).filter(cb => cb.checked);
+}
+
+function tampilkanTagTerpilih() {
+    const chosen = tagTerpilih();
+    chosenTagContainer.innerHTML = '';
+    holder.hidden = chosen.length > 0;
+
+    chosen.forEach(cb => {
+        const singleTag = document.createElement('span');
+        singleTag.classList.add('singleTagChosen');
+        singleTag.textContent = cb.nextElementSibling.textContent;
+        chosenTagContainer.appendChild(singleTag);
     });
-    
-    // Untuk bagian check banyaknya tag 
-    const checkboxes = document.querySelectorAll('input[name="tagIds"]');
-    const chosenTagContainer = document.getElementById('checkedTags');
-    const holder = document.querySelector('.tag-placeholder');
-    const tagWarning = document.getElementById('tagWarning');
-    const editForm = document.querySelector('form');
+}
 
-    function tampilkanWarning(pesan) {
-        tagWarning.textContent = pesan;
-        tagWarning.hidden = false;
+checkboxes.forEach(checkbox => {
+    checkbox.addEventListener('change', function () {
+        if (tagTerpilih().length > 3) {
+            this.checked = false;
+            tampilkanWarning('Hanya boleh memilih maksimal 3 tag');
+        } else {
+            sembunyikanWarning();
+        }
+        tampilkanTagTerpilih();
+    });
+});
+
+const descWarning = document.getElementById('descWarning');
+
+description.addEventListener('input', () => {
+    if (description.value.trim()) descWarning.hidden = true;
+});
+
+editForm.addEventListener('submit', function (event) {
+    const fotoKosong = !uploadInput.files.length;
+    const descKosong = !description.value.trim();
+    const tagKosong = tagTerpilih().length < 1;
+    const warningFoto = document.getElementById('fileWarning');
+
+    warningFoto.textContent = 'Pilih foto terlebih dahulu';
+    warningFoto.hidden = !fotoKosong;
+    descWarning.textContent = 'Deskripsi tidak boleh kosong';
+    descWarning.hidden = !descKosong;
+    tampilkanWarning(tagKosong ? 'Harus memilih minimal 1 tag' : '');
+
+    if (fotoKosong || descKosong || tagKosong) event.preventDefault();
+});
+
+tampilkanTagTerpilih();
+const fileWarning = document.getElementById('fileWarning');
+const MAX_SIZE = 10 * 1024 * 1024; // 10 MB
+
+uploadInput.addEventListener('change', function () {
+    let file = this.files[0];
+    fileWarning.hidden = true;
+
+    if (file && file.size > MAX_SIZE) {
+        fileWarning.textContent = 'Ukuran foto maksimal 10 MB';
+        fileWarning.hidden = false;
+        this.value = ''; // batalkan file yang dipilih
+        file = null;
     }
 
-    function sembunyikanWarning() {
-        tagWarning.textContent = '';
-        tagWarning.hidden = true;
-    }
-
-    function tampilkanTagTerpilih() {
-        let chosenTags = Array.from(checkboxes).filter(cb => cb.checked);
-
-        chosenTagContainer.innerHTML = '';
-
-        if (chosenTags.length >= 1) {
-            holder.hidden = true;
-        } 
-        else {
-            holder.hidden = false;
-        }
-
-        chosenTags.forEach(element => {
-            const singleTag = document.createElement('span');
-            singleTag.classList.add('singleTagChosen');
-            singleTag.textContent = element.nextElementSibling.textContent;
-
-            chosenTagContainer.appendChild(singleTag);
-        });
-    }
-
-    checkboxes.forEach(checkbox => {
-        checkbox.addEventListener('change', function () {
-            let jumlahTag = Array.from(checkboxes).filter(cb => cb.checked).length;
-
-            if (jumlahTag > 3) {
-                this.checked = false;
-                tampilkanWarning('Hanya boleh memilih maksimal 3 tag');
-            } 
-            else {
-                sembunyikanWarning();
-            }
-
-            tampilkanTagTerpilih();
-        });
-    });
-
-    editForm.addEventListener('submit', function (event) {
-        let jumlahTag = Array.from(checkboxes).filter(cb => cb.checked).length;
-
-        if (jumlahTag < 1) {
-            event.preventDefault();
-            tampilkanWarning('Harus memilih minimal 1 tag');
-        }
-    });
-
-    tampilkanTagTerpilih();
-
-    const description = document.getElementById('deskripsiMemori');
-    const charCount = document.getElementById('charCount');
-
-    description.addEventListener('input', function () {
-        charCount.textContent = this.value.length + ' / 120';
-    });
+    previewImage.hidden = !file;
+    previewText.hidden = !!file;
+    fileName.textContent = file ? file.name : '';
+    if (file) previewImage.src = URL.createObjectURL(file);
+});
 </script>
 
 </html>

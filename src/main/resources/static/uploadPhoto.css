@@ -301,3 +301,22 @@ textarea {
     font-size: 13px;
     margin-top: 5px;
 }
+#tagWarning[hidden] {
+    display: none;
+}
+
+#fileWarning{
+    color: red;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+#charCount.limit-reached { 
+    color: red; 
+    font-weight: bold; 
+}
+#descWarning {
+    color: red;
+    font-size: 13px;
+    margin-top: 5px;
+}

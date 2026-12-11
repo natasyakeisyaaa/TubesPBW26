@@ -1,116 +1,98 @@
-const tombolBukaPopup = document.getElementById("hapusSubmit");
-const popupHapus = document.querySelector(".popupAll");
-const tombolBatal = document.getElementById("batalHapus");
-
-tombolBukaPopup.addEventListener("click", function () {
-    popupHapus.style.display = "flex";
-});
-
-
-tombolBatal.addEventListener("click", function () {
-    popupHapus.style.display = "none";
-});
-
-popupHapus.addEventListener("click", function (event) {
-    if (event.target === popupHapus) {
-        popupHapus.style.display = "none";
-    }
+const tombolBukaPopup = document.getElementById('hapusSubmit');
+const popupHapus = document.querySelector('.popupAll');
+const tombolBatal = document.getElementById('batalHapus');
+tombolBukaPopup.addEventListener('click', () => popupHapus.style.display = 'flex');
+tombolBatal.addEventListener('click', () => popupHapus.style.display = 'none');
+popupHapus.addEventListener('click', event => {
+    if (event.target === popupHapus) popupHapus.style.display = 'none';
 });
 
 const uploadInput = document.getElementById('uploadPhoto');
-const previewImage = document.getElementById('previewImage');
-const previewText = document.getElementById('previewText');
+const editForm = uploadInput.closest('form');
+const previewImage = document.querySelector('.preview img');
 const fileName = document.getElementById('fileName');
-
-uploadInput.addEventListener('change', function () {
-    const file = this.files[0];
-
-    if (file) {
-        const imageURL = URL.createObjectURL(file);
-
-        previewImage.src = imageURL;
-        previewImage.hidden = false;
-        previewText.hidden = true;
-
-        fileName.textContent = file.name;
-    }
-    else {
-        previewImage.hidden = true;
-        previewText.hidden = false;
-        fileName.textContent = '';
-    }
-});
-
-// Untuk bagian check banyaknya tag 
+const fileWarning = document.getElementById('fileWarning');
+const description = document.getElementById('deskripsiMemori');
+const charCount = document.getElementById('charCount');
 const checkboxes = document.querySelectorAll('input[name="tagIds"]');
 const chosenTagContainer = document.getElementById('checkedTags');
 const holder = document.querySelector('.tag-placeholder');
 const tagWarning = document.getElementById('tagWarning');
-const editForm = document.querySelector('form');
+const MAX_SIZE = 10 * 1024 * 1024;
+const fotoAwal = previewImage.src;
+const namaAwal = fileName.textContent;
+const descWarning = document.getElementById('descWarning');
+
+uploadInput.addEventListener('change', function () {
+    let file = this.files[0];
+    fileWarning.hidden = true;
+
+    if (file && file.size > MAX_SIZE) {
+        fileWarning.textContent = 'Ukuran foto maksimal 10 MB';
+        fileWarning.hidden = false;
+        this.value = '';
+        file = null;
+    }
+
+    previewImage.src = file ? URL.createObjectURL(file) : fotoAwal;
+    fileName.textContent = file ? file.name : namaAwal;
+});
+
+function hitungKarakter() {
+    charCount.textContent = description.value.length + ' / 120';
+    charCount.classList.toggle('limit-reached', description.value.length >= 120);
+}
+description.addEventListener('input', hitungKarakter);
 
 function tampilkanWarning(pesan) {
     tagWarning.textContent = pesan;
-    tagWarning.hidden = false;
+    tagWarning.hidden = !pesan;
 }
 
-function sembunyikanWarning() {
-    tagWarning.textContent = '';
-    tagWarning.hidden = true;
+function tagTerpilih() {
+    return Array.from(checkboxes).filter(cb => cb.checked);
 }
 
 function tampilkanTagTerpilih() {
-    let chosenTags = Array.from(checkboxes).filter(cb => cb.checked);
-
+    const chosen = tagTerpilih();
     chosenTagContainer.innerHTML = '';
+    holder.hidden = chosen.length > 0;
 
-    if (chosenTags.length >= 1) {
-        holder.hidden = true;
-    }
-    else {
-        holder.hidden = false;
-    }
-
-    chosenTags.forEach(element => {
+    chosen.forEach(cb => {
         const singleTag = document.createElement('span');
         singleTag.classList.add('singleTagChosen');
-        singleTag.textContent = element.nextElementSibling.textContent;
-
+        singleTag.textContent = cb.nextElementSibling.textContent;
         chosenTagContainer.appendChild(singleTag);
     });
 }
 
 checkboxes.forEach(checkbox => {
     checkbox.addEventListener('change', function () {
-        let jumlahTag = Array.from(checkboxes).filter(cb => cb.checked).length;
-
-        if (jumlahTag > 3) {
+        if (tagTerpilih().length > 3) {
             this.checked = false;
             tampilkanWarning('Hanya boleh memilih maksimal 3 tag');
+        } else {
+            tampilkanWarning('');
         }
-        else {
-            sembunyikanWarning();
-        }
-
         tampilkanTagTerpilih();
     });
 });
 
-editForm.addEventListener('submit', function (event) {
-    let jumlahTag = Array.from(checkboxes).filter(cb => cb.checked).length;
 
-    if (jumlahTag < 1) {
-        event.preventDefault();
-        tampilkanWarning('Harus memilih minimal 1 tag');
-    }
+description.addEventListener('input', () => {
+    if (description.value.trim()) descWarning.hidden = true;
 });
 
-tampilkanTagTerpilih();
+editForm.addEventListener('submit', event => {
+    const descKosong = !description.value.trim();
+    const tagKosong = tagTerpilih().length < 1;
 
-const description = document.getElementById('deskripsiMemori');
-const charCount = document.getElementById('charCount');
+    descWarning.textContent = 'Deskripsi tidak boleh kosong';
+    descWarning.hidden = !descKosong;
+    tampilkanWarning(tagKosong ? 'Harus memilih minimal 1 tag' : '');
 
-function hitungKarakter() {
-    charCount.textContent = description.value.length + ' / 120';
-}
-description.addEventListener('input', hitungKarakter);
+    if (descKosong || tagKosong) event.preventDefault();
+});
+
 hitungKarakter();
+tampilkanTagTerpilih();
