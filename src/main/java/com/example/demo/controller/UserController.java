@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.example.demo.common.RequiredRole;
 import com.example.demo.dto.PageResult;
 import com.example.demo.dto.UserView;
 import com.example.demo.service.TagService;
@@ -15,8 +16,6 @@ import com.example.demo.service.UserService;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-
 
 @Controller
 @RequestMapping("/admin/pengguna")
@@ -26,6 +25,7 @@ public class UserController {
     private final TagService tagService;
 
     @GetMapping
+    @RequiredRole("ADMIN")
     public String showUsers(@RequestParam(name = "keyword", required = false) String keyword, @RequestParam(name = "sortBy", defaultValue = "username") String sortBy, @RequestParam(name = "dir", defaultValue = "asc") String dir, @RequestParam(name = "page", defaultValue = "1") int page, Model model) {
         PageResult<UserView> userPage = userService.getUserPage(keyword, sortBy, dir, page);
 
@@ -44,6 +44,7 @@ public class UserController {
     }
 
     @PostMapping("/{id}/delete")
+    @RequiredRole("ADMIN")
     public String postMethodName(@PathVariable("id") Long id, RedirectAttributes attributes) {
         try {
             userService.deleteUser(id);

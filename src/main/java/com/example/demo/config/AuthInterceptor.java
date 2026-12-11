@@ -19,27 +19,19 @@ public class AuthInterceptor implements HandlerInterceptor {
         Object user = (session != null) ? session.getAttribute("user") : null;
         SessionUser sessionUser = (user instanceof SessionUser) ? (SessionUser) user : null;
 
-        // Sesi kosong = harus login/signup
-        if ((path.startsWith("/user/") || path.startsWith("/admin/")) && sessionUser == null) {
+        // controller ga jaga akses ke image upload
+        if (path.startsWith("/user/uploads/") && sessionUser == null) {
             response.sendRedirect("/login");
             return false;
         }
 
-        // Jika sesi ada, routing semua login/signup ke dashboard masing"
+        // Kalo udh ada sesi/token sebelumnya yg masuh valid, langsung redirect ke dashboard sesuai role
         if (sessionUser != null && (path.equals("/login") || path.equals("/signup"))) {
-            // Cek apakah admin atau user
             if (sessionUser.role() == Role.ADMIN) {
                 response.sendRedirect("/admin/pengguna");
             } else {
                 response.sendRedirect("/user/dashboard");
             }
-
-            return false;  
-        }  
-
-        // User tidak diperbolehkan mengakses dashboard admin
-        if (path.startsWith("/admin/") && sessionUser != null && sessionUser.role() != Role.ADMIN) {
-            response.sendRedirect("/user/dashboard");
             return false;
         }
 

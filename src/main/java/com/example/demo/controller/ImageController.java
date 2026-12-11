@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.example.demo.common.RequiredRole;
 import com.example.demo.dto.ImageEditForm;
 import com.example.demo.dto.ImageUploadForm;
 import com.example.demo.dto.ImageView;
@@ -35,12 +36,14 @@ public class ImageController {
     private final ImageService imageService;
 
     @GetMapping("/dashboard")
+    @RequiredRole("*")
     public String dashboard(@RequestParam(required = false) String keyword, @RequestParam(required = false) List<Long> tagIds, @RequestParam(defaultValue = "1") int page, Model model) {
         fillGalleryModel(keyword, tagIds, null, page, model);
         return "user/dashboard";
     }
     
     @GetMapping("/gallery")
+    @RequiredRole("*")
     public String userGallery(@RequestParam(required = false) String keyword, @RequestParam(required = false) List<Long> tagIds, @RequestParam(defaultValue = "1") int page, HttpSession session, Model model) {
         SessionUser sessionUser = getSessionUser(session);
         if (sessionUser == null) return "redirect:/login";
@@ -50,6 +53,7 @@ public class ImageController {
     }
 
     @GetMapping("/gallery/{idUser}")
+    @RequiredRole("*")
     public String userGallery(@RequestParam(required = false) String keyword, @RequestParam(required = false) List<Long> tagIds, @RequestParam(defaultValue = "1") int page, @PathVariable Long idUser, HttpSession session, Model model) {
         SessionUser sessionUser = getSessionUser(session);
         if (sessionUser == null) {
@@ -71,6 +75,7 @@ public class ImageController {
     }
     
     @GetMapping("/upload")
+    @RequiredRole("*")
     public String showUploadForm(Model model) {
         ImageUploadForm uploadForm = new ImageUploadForm();
         List<Tag> tags = imageService.getAllTags();
@@ -81,6 +86,7 @@ public class ImageController {
     }
     
     @PostMapping("/upload")
+    @RequiredRole("*")
     public String uploadImage(@Valid @ModelAttribute("uploadForm") ImageUploadForm form, BindingResult res, HttpSession session, RedirectAttributes attributes, Model model) {
         SessionUser sessionUser = getSessionUser(session);
         if (sessionUser == null) return "redirect:/login";
@@ -106,6 +112,7 @@ public class ImageController {
     }
     
     @GetMapping("/gallery/{id}/edit")
+    @RequiredRole("*")
     public String showEditForm(@PathVariable Long id, HttpSession session, RedirectAttributes attributes, Model model) {
         SessionUser sessionUser = getSessionUser(session);
         if (sessionUser == null) return "redirect:/login";
@@ -129,6 +136,7 @@ public class ImageController {
     }
 
     @PostMapping("/gallery/{id}/edit")
+    @RequiredRole("*")
     public String updateImage(@PathVariable Long id, @Valid @ModelAttribute("editForm") ImageEditForm form, BindingResult res, HttpSession session, RedirectAttributes attributes, Model model) {
         SessionUser sessionUser = getSessionUser(session);
         if (sessionUser == null) return "redirect:/login";
@@ -160,6 +168,7 @@ public class ImageController {
     }
     
     @PostMapping("/gallery/{id}/delete")
+    @RequiredRole("*")
     public String deleteImage(@PathVariable Long id, HttpSession session, RedirectAttributes attributes) {
         SessionUser sessionUser = getSessionUser(session);
         if (sessionUser == null) return "redirect:/login";

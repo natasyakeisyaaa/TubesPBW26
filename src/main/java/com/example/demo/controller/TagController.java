@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import com.example.demo.common.RequiredRole;
 import com.example.demo.dto.PageResult;
 import com.example.demo.dto.TagView;
 import com.example.demo.service.TagService;
@@ -26,6 +27,7 @@ public class TagController {
     private final TagService tagService;
 
     @GetMapping
+    @RequiredRole("ADMIN")
     public String showTags(@RequestParam(name = "keyword", required = false) String keyword, @RequestParam(name = "dir", defaultValue = "asc") String dir, @RequestParam(name = "page", defaultValue = "1") int page, Model model) {
         PageResult<TagView> tagPage = tagService.getTagPage(keyword, dir, page);
         List<TagView> tagStats = tagService.getStats();
@@ -51,6 +53,7 @@ public class TagController {
     }
     
     @PostMapping()
+    @RequiredRole("ADMIN")
     public String createTag(@RequestParam(name = "nama", required = false) String nama, RedirectAttributes attributes) {
         try {
             tagService.createTag(nama);
@@ -64,6 +67,7 @@ public class TagController {
     }
     
     @PostMapping("/{id}/delete")
+    @RequiredRole("ADMIN")
     public String deleteTag(@PathVariable("id") Long id, RedirectAttributes attributes) {
         try {
             tagService.deleteTag(id);
