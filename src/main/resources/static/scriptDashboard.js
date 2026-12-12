@@ -1,11 +1,7 @@
 const checkboxes = document.querySelectorAll('input[name=tagIds]');
 const tagBtn = document.querySelector('button#dropdown-btn'); //buat nampilin daftar tag yang bisa dipilih
 const dropdownListTag = document.querySelector('div.dropdown-tags');
-const terapkanBtn = document.querySelector('button#terapkan-btn');
-
 const chosenTagContainer = document.querySelector('span#checkedTags');
-const tagView = chosenTagContainer.querySelector('span#singleChekedTag');
-
 
 tagBtn.addEventListener('click', (e) => {
     e.stopPropagation();

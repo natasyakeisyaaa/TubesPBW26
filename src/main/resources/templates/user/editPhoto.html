@@ -3,55 +3,35 @@
 
 <head>
     <title>Edit Photo</title>
-    <link rel="stylesheet" th:href="@{/editPhoto.css}">
+    <link rel="stylesheet" th:href="@{/uploadEditPhoto.css}">
     <script th:src="@{/scriptEditPhoto.js}" defer></script>
-
 </head>
 
 <body>
     <div class="popupAll">
-
         <div class="popupHapus">
             <h3>KONFIRMASI PENGHAPUSAN</h3>
             <div class="KontenPopup">
                 <h2>Hapus memori ini?</h2>
                 <p>Seluruh data tentang memori ini akan dihapus dan hilang dari galeri maupun profil Anda.</p>
-
                 <div class="infoHapusPopup">
                     <div class="popupPhoto">
                         <img th:src="@{/user/uploads/{file}(file=${image.imagePath})}" alt="memori" id="previewImage">
                     </div>
-
                     <div>
-                        <p class="popupDeskripsi" th:text="${image.description}">
-                            Deskripsi Memori
-                        </p>
-
-                        <p class="popupNama" th:text="${image.username}">
-                            Wombat
-                        </p>
-
+                        <p class="popupDeskripsi" th:text="${image.description}">Deskripsi Memori</p>
+                        <p class="popupNama" th:text="|@${session.user.fullName}|">Wombat</p>
                         <div class="popupTags">
-                            <span th:each="tag : ${image.tags}" th:text="${tag.name}">
-                                tags
-                            </span>
+                            <span th:each="tag : ${image.tags}" th:text="|#${tag.name}|">tags</span>
                         </div>
                     </div>
-
                 </div>
-
             </div>
 
             <div class="popupButtons">
-
-                <button type="button" id="batalHapus">
-                    Batal
-                </button>
-
+                <button type="button" id="batalHapus">Batal</button>
                 <form th:action="@{/user/gallery/{id}/delete(id=${image.id})}" method="post">
-                    <button type="submit" id="konfirmasiHapus">
-                        Hapus Memori
-                    </button>
+                    <button type="submit" id="konfirmasiHapus">Hapus Memori</button>
                 </form>
             </div>
         </div>
@@ -60,16 +40,13 @@
     <div th:replace="~{/fragment/navbar :: navbar('jelajahi')}"></div>
 
     <div class="container">
-
         <a th:href="@{/user/gallery}" class="back-link">
             <img th:src="@{/assets/panah_kiri.png}" alt="Kembali">
             <span>Kembali ke galeri saya</span>
         </a>
 
         <h1>Edit memori</h1>
-        <p class="noteHeader">
-            Perbarui memori, deskripsi, atau tag kapan saja.
-        </p>
+        <p class="note">Perbarui memori, deskripsi, atau tag kapan saja.</p>
 
         <form th:action="@{/user/gallery/{id}/edit(id=${image.id})}" method="post" enctype="multipart/form-data">
             <main>
@@ -77,21 +54,14 @@
 
                     <div class="pilih-memori">
                         <h3>Memori saat ini</h3>
-
                         <div class="preview">
                             <img th:src="@{/user/uploads/{file}(file=${image.imagePath})}" alt="memori"
                                 id="previewImage">
                         </div>
-
                         <p id="fileName" th:text="${image.imagePath}">Nama file</p>
-
                         <div class="upload-area">
-                            <label for="uploadPhoto" class="upload-button">
-                                Ganti memori
-                            </label>
-
+                            <label for="uploadPhoto" class="upload-button">Ganti memori</label>
                             <input type="file" name="file" id="uploadPhoto" accept=".jpg,.png" hidden>
-
                             <span>JPG atau PNG, maksimal 10 MB</span>
                         </div>
                         <p id="fileWarning" hidden></p>
@@ -108,14 +78,9 @@
                 </div>
 
                 <div class="kanan">
-
                     <div class="detail-memori">
-
                         <h3>Detail memori</h3>
-
-                        <label for="deskripsiMemori">
-                            Deskripsi memori *
-                        </label>
+                        <label for="deskripsiMemori">Deskripsi memori *</label>
 
                         <textarea name="description" id="deskripsiMemori" maxlength="120"
                             placeholder="Ceritakan momenmu" th:text="${editForm.description}"></textarea>
@@ -127,11 +92,8 @@
                         <p id="descWarning" hidden></p>
 
                         <div class="tag-section">
-
                             <label>Tag</label>
-                            <p>
-                                Pilih satu atau lebih tag agar memori mudah ditemukan.
-                            </p>
+                            <p>Pilih satu atau lebih tag agar memori mudah ditemukan.</p>
 
                             <div class="selected-tags" id="selectedTags">
                                 <span class="tag-placeholder">Tag terpilih akan ditampilkan disini</span>
@@ -139,7 +101,6 @@
                             </div>
 
                             <div class="tag-options">
-
                                 <input type="text" id="searchTag" placeholder="Cari tag">
 
                                 <div class="tag-list">
@@ -148,34 +109,21 @@
                                         <input type="checkbox" name="tagIds" th:value="${tag.id}"
                                             th:checked="${editForm.tagIds.contains(tag.id)}">
 
-                                        <span th:text="${tag.name}">
-                                            tags
-                                        </span>
-
+                                        <span th:text="${tag.name}">tags</span>
                                     </label>
                                 </div>
                                 <p id="tagWarning" hidden></p>
                             </div>
                         </div>
-
                         <span class="required-note">* Wajib diisi</span>
-
                     </div>
 
                     <div class="form-buttons">
-                        <button type="button" id="hapusSubmit">
-                            Hapus Memori
-                        </button>
-
-                        <button type="submit" id="simpanPerubahan">
-                            Simpan Perubahan
-                        </button>
+                        <button type="button" id="hapusSubmit">Hapus Memori</button>
+                        <button type="submit" id="simpanPerubahan">Simpan Perubahan</button>
                     </div>
-
                 </div>
-
             </main>
-
         </form>
     </div>
 </body>

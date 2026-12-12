@@ -1,30 +1,48 @@
+// Buka tutup halaman popup
 const tombolBukaPopup = document.getElementById('hapusSubmit');
 const popupHapus = document.querySelector('.popupAll');
 const tombolBatal = document.getElementById('batalHapus');
-tombolBukaPopup.addEventListener('click', () => popupHapus.style.display = 'flex');
-tombolBatal.addEventListener('click', () => popupHapus.style.display = 'none');
-popupHapus.addEventListener('click', event => {
-    if (event.target === popupHapus) popupHapus.style.display = 'none';
+
+tombolBukaPopup.addEventListener('click', () => {
+    popupHapus.style.display = 'flex';
 });
 
+tombolBatal.addEventListener('click', () => {
+    popupHapus.style.display = 'none';
+});
+
+popupHapus.addEventListener('click', event => {
+    if (event.target === popupHapus) {
+        popupHapus.style.display = 'none';
+    }
+});
+
+// Deklarasi variabel
 const uploadInput = document.getElementById('uploadPhoto');
 const editForm = uploadInput.closest('form');
+
 const previewImage = document.querySelector('.preview img');
 const fileName = document.getElementById('fileName');
 const fileWarning = document.getElementById('fileWarning');
+
 const description = document.getElementById('deskripsiMemori');
 const charCount = document.getElementById('charCount');
+const descWarning = document.getElementById('descWarning');
+
 const checkboxes = document.querySelectorAll('input[name="tagIds"]');
 const chosenTagContainer = document.getElementById('checkedTags');
 const holder = document.querySelector('.tag-placeholder');
 const tagWarning = document.getElementById('tagWarning');
+
 const MAX_SIZE = 10 * 1024 * 1024;
+
 const fotoAwal = previewImage.src;
 const namaAwal = fileName.textContent;
-const descWarning = document.getElementById('descWarning');
 
+// Validasi ukuran foto
 uploadInput.addEventListener('change', function () {
     let file = this.files[0];
+
     fileWarning.hidden = true;
 
     if (file && file.size > MAX_SIZE) {
@@ -38,12 +56,25 @@ uploadInput.addEventListener('change', function () {
     fileName.textContent = file ? file.name : namaAwal;
 });
 
+// Deskripsi memori
 function hitungKarakter() {
     charCount.textContent = description.value.length + ' / 120';
-    charCount.classList.toggle('limit-reached', description.value.length >= 120);
+
+    charCount.classList.toggle(
+        'limit-reached',
+        description.value.length >= 120
+    );
 }
+
 description.addEventListener('input', hitungKarakter);
 
+description.addEventListener('input', () => {
+    if (description.value.trim()) {
+        descWarning.hidden = true;
+    }
+});
+
+// Memilih tag
 function tampilkanWarning(pesan) {
     tagWarning.textContent = pesan;
     tagWarning.hidden = !pesan;
@@ -78,20 +109,21 @@ checkboxes.forEach(checkbox => {
     });
 });
 
-
-description.addEventListener('input', () => {
-    if (description.value.trim()) descWarning.hidden = true;
-});
-
+// Cek apakah form sudah sesuai
 editForm.addEventListener('submit', event => {
     const descKosong = !description.value.trim();
     const tagKosong = tagTerpilih().length < 1;
 
     descWarning.textContent = 'Deskripsi tidak boleh kosong';
     descWarning.hidden = !descKosong;
-    tampilkanWarning(tagKosong ? 'Harus memilih minimal 1 tag' : '');
 
-    if (descKosong || tagKosong) event.preventDefault();
+    tampilkanWarning(
+        tagKosong ? 'Harus memilih minimal 1 tag' : ''
+    );
+
+    if (descKosong || tagKosong) {
+        event.preventDefault();
+    }
 });
 
 hitungKarakter();

@@ -1,3 +1,4 @@
+/* FONT */
 @font-face {
     font-family: 'Inter';
     src: url('/assets/inter/InterVariable.ttf');
@@ -16,6 +17,7 @@ body {
     font-family: 'Inter', sans-serif;
 }
 
+/* Bagian main profil */
 div.profil {
     background-color: #F5E9E7;
     margin: 15px;
@@ -27,6 +29,19 @@ div.profil p {
     color: #71756F;
 }
 
+div.profil #jumlahItem {
+    display: flex;
+    gap: 10px;
+}
+
+div.profil .infoItem {
+    background-color: #F0F0EB;
+    width: fit-content;
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+/* Bagian pencarian */
 div.search {
     margin: 15px;
     h2 {
@@ -93,6 +108,7 @@ div.search {
     }
 }
 
+/* Bagian galeri grid-grid foto */
 .card-grid {
     margin: 15px;
     display: grid;
@@ -157,6 +173,7 @@ div.search {
     }
 }
 
+/* saat memori belum ada */
 div.empty-memori {
     display: flex;
     justify-content: center;
@@ -166,19 +183,7 @@ div.empty-memori {
     }
 }
 
-
-div.profil #jumlahItem {
-    display: flex;
-    gap: 10px;
-}
-
-div.profil .infoItem {
-    background-color: #F0F0EB;
-    width: fit-content;
-    padding: 10px 15px;
-    border-radius: 10px;
-}
-
+/* pagination */
 footer {
     position : relative;
     margin: 15px;
@@ -198,8 +203,4 @@ footer {
             padding : 5px;
         }
     }
-}
-
-.hidden {
-    display: none;
 }

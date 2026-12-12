@@ -1,3 +1,4 @@
+/* FONT */
 @font-face {
     font-family: 'Inter';
     src: url('/assets/inter/InterVariable.ttf');
@@ -46,12 +47,13 @@ h1 {
     margin: 0 0 4px;
 }
 
-.noteHeader {
+.note {
     color: #81817D;
     margin: 0 0 40px;
     font-size: 14px;
 }
 
+/* Main */
 main {
     display: grid;
     grid-template-columns: 1fr 1.06fr;
@@ -66,6 +68,7 @@ main {
     gap: 24px;
 }
 
+/* Deskripsi memori */
 .pilih-memori,
 .detail-memori {
     background-color: white;
@@ -78,6 +81,11 @@ h3 {
     margin: 0 0 20px;
 }
 
+.detail-memori h3 {
+    margin-bottom: 26px;
+}
+
+/* Preview Foto */
 .preview {
     width: 100%;
     height: 312px;
@@ -97,6 +105,7 @@ h3 {
     object-fit: cover;
 }
 
+/* Upload Foto */
 #fileName {
     font-size: 14px;
     margin: 18px 0 44px;
@@ -124,6 +133,7 @@ h3 {
     color: #85857E;
 }
 
+/* Info Foto */
 .share-info {
     background-color: #F5E9E7;
     border-radius: 10px;
@@ -142,10 +152,7 @@ h3 {
     color: #81817D;
 }
 
-.detail-memori h3 {
-    margin-bottom: 26px;
-}
-
+/* Detail memori */
 .detail-memori>label,
 .tag-section>label {
     display: block;
@@ -175,6 +182,7 @@ textarea {
     margin-top: 10px;
 }
 
+/* Tag */
 .tag-section {
     margin-top: 32px;
 }
@@ -192,15 +200,21 @@ textarea {
     margin-bottom: 15px;
 }
 
+.tag-placeholder {
+    color: #85857E;
+    font-size: 13px;
+}
+
 .singleTagChosen {
     padding: 7px 12px;
     border-radius: 20px;
     background-color: #e8e8e8;
 }
 
-.tag-placeholder {
-    color: #85857E;
-    font-size: 13px;
+#checkedTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .tag-options {
@@ -250,6 +264,7 @@ textarea {
     margin-top: 20px;
 }
 
+/* Tombol Form */
 .form-buttons {
     display: flex;
     justify-content: flex-end;
@@ -266,17 +281,20 @@ textarea {
     cursor: pointer;
 }
 
+/*Tombol Hapus,simpan,submit photo*/
 #hapusSubmit {
     background-color: #A74343;
     color: white;
 }
 
-#simpanPerubahan {
+#simpanPerubahan,
+#submitPhoto {
     background-color: #73715A;
     color: white;
     width: 230px;
 }
 
+/* Popup Hapus di editPhoto */
 .popupAll {
     display: none;
     position: fixed;
@@ -286,7 +304,6 @@ textarea {
     height: 100%;
     background-color: rgba(0, 0, 0, 0.35);
     z-index: 9999;
-
     justify-content: center;
     align-items: center;
 }
@@ -312,7 +329,7 @@ textarea {
 }
 
 .KontenPopup>p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.4;
     color: #777;
     margin: 0 0 5px;
@@ -337,14 +354,14 @@ textarea {
 }
 
 .popupDeskripsi {
-    font-size: 11px;
+    font-size: 13px;
     color: #222;
     margin: 0 0 3px;
     font-weight: 500;
 }
 
 .popupNama {
-    font-size: 10px;
+    font-size: 13px;
     color: #777;
     margin: 0 0 8px;
 }
@@ -358,7 +375,7 @@ textarea {
 .popupTags span {
     background-color: #F5EAE8;
     color: #777;
-    font-size: 8px;
+    font-size: 13px;
     padding: 4px 10px;
     border-radius: 20px;
 }
@@ -388,37 +405,29 @@ textarea {
     width: 76px;
     background-color: #F0F0ED;
     color: #333;
+    font-size: 13px;
 }
 
 #konfirmasiHapus {
     background-color: #A74343;
     color: white;
-}
-
-#checkedTags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-#tagWarning {
-    color: red;
     font-size: 13px;
-    margin-top: 5px;
 }
 
-#fileWarning {
-    color: red;
-    font-size: 13px;
-    margin-top: 5px;
-}
-
-#charCount.limit-reached { 
-    color: red; 
-    font-weight: bold; 
-}
+/* Pesan warning */
+#tagWarning,
+#fileWarning,
 #descWarning {
     color: red;
     font-size: 13px;
     margin-top: 5px;
+}
+
+#tagWarning[hidden] {
+    display: none;
+}
+
+#charCount.limit-reached {
+    color: red;
+    font-weight: bold;
 }

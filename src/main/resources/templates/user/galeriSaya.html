@@ -5,7 +5,6 @@
     <title>Galeri Saya</title>
     <link rel="stylesheet" th:href="@{/profilPengguna_Galeri.css}">
     <script th:src="@{/scriptDashboard.js}" defer></script>
-
 </head>
 
 <body>
@@ -14,19 +13,13 @@
         <div class="profil">
             <h1 th:text="${session.user.fullName}">Wombats</h1>
             <p th:text="|@${session.user.username}|">@Wombats</p>
-
             <div id="jumlahItem">
-                <p class="infoItem" th:text="|Memiliki ${gallery.totalItems()} memori|">
-                    sekian memori
-                </p>
-
+                <p class="infoItem" th:text="|${gallery.totalItems()} memori|">sekian memori</p>
             </div>
         </div>
 
-
         <div class="search">
             <h2>Galeri Memori</h2>
-            <p th:text="|${gallery.totalItems()} memori dari ${session.user.fullName}|">sekian memori dari Wombat</p>
             <span id="checkedTags">
                 <span class="dont-show">cumangisisupayatingginyagaberubah</span>
             </span>
@@ -46,7 +39,6 @@
                             <label class="tags-list">
                                 <input type="checkbox" name="tagIds" th:value="${tag.id}"
                                     th:checked="${#lists.contains(selectedTagIds, tag.id)}">
-
                                 <span th:text="${tag.name}"></span>
                             </label>
                         </span>
@@ -72,53 +64,36 @@
                     <img th:src="@{/user/uploads/{file}(file=${content.imagePath})}" alt="memori" id="preview">
                 </div>
                 <div id="card-text">
-                    <span th:text="${content.description}">
-                        Deskripsi
-                    </span>
-
-                    <span th:text="|${content.fullName} ~ ${content.formattedUploadTime}|">
-                        Nama pengguna - tanggal
-                    </span>
-
+                    <span th:text="${content.description}">Deskripsi</span>
+                    <span th:text="|${content.fullName} ~ ${content.formattedUploadTime}|">Nama pengguna - tanggal</span>
                     <span id="card-row3">
                         <span id="tags-content">
                             <span id="tags" th:each="tag : ${content.tags}">
-                                <span th:text="|#${tag.name}|">
-                                    tags
-                                </span>
+                                <span th:text="|#${tag.name}|">tags</span>
                             </span>
                         </span>
                         <a th:href="@{/user/gallery/{id}/edit(id=${content.id})}">Edit Foto</a>
                     </span>
-
                 </div>
             </div>
         </div>
-
     </main>
 
     <footer>
         <p id="pagination">
-
-            <span th:text="'Page ' + ${gallery.page()} + ' / ' + ${gallery.totalPages()}">
-            </span>
+            <span th:text="'Page ' + ${gallery.page()} + ' / ' + ${gallery.totalPages()}"></span>
 
             <a th:if="${gallery.hasPrevious()}" th:href="@{/user/gallery(
                     keyword=${#strings.isEmpty(keyword) ? null : keyword},
                     tagIds=${#lists.isEmpty(selectedTagIds) ? null : selectedTagIds},
                     page=${gallery.page() - 1}
-                )}">
-                Previous
-            </a>
+                )}">Previous</a>
 
             <a th:if="${gallery.hasNext()}" th:href="@{/user/gallery(
                     keyword=${#strings.isEmpty(keyword) ? null : keyword},
                     tagIds=${#lists.isEmpty(selectedTagIds) ? null : selectedTagIds},
                     page=${gallery.page() + 1}
-                )}">
-                Next
-            </a>
-
+                )}">Next</a>
         </p>
     </footer>
 

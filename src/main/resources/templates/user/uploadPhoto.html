@@ -3,7 +3,8 @@
 
 <head>
     <title>Upload Photo</title>
-    <link rel="stylesheet" th:href="@{/uploadPhoto.css}">
+    <link rel="stylesheet" th:href="@{/uploadEditPhoto.css}">
+    <script th:src="@{/scriptUploadPhoto.js}" defer></script>
 </head>
 
 <body>
@@ -18,33 +19,22 @@
         </a>
 
         <h1>Bagikan cerita visualmu</h1>
-        <p class="subtitle">
-            Unggah sebuah momen dan temukan orang yang terinspirasi olehnya.
-        </p>
+        <p class="note">Unggah sebuah momen dan temukan orang yang terinspirasi olehnya.</p>
 
         <form id="uploadForm" th:action="@{/user/upload}" method="post" enctype="multipart/form-data">
 
             <main>
-
-                <div class="left-section">
-
+                <div class="kiri">
                     <div class="pilih-memori">
                         <h3>Memori pilihan</h3>
-
                         <div class="preview">
                             <img id="previewImage" alt="Preview foto" hidden>
                             <span id="previewText">Belum ada foto yang dipilih</span>
                         </div>
-
                         <p id="fileName"></p>
-
                         <div class="upload-area">
-                            <label for="uploadPhoto" class="upload-button">
-                                Pilih memori lain
-                            </label>
-
+                            <label for="uploadPhoto" class="upload-button">Pilih memori lain</label>
                             <input type="file" name="file" id="uploadPhoto" accept="image/jpeg,image/png" hidden>
-
                             <span>JPG atau PNG, maksimal 10 MB</span>
                         </div>
                             <p id="fileWarning" hidden></p>
@@ -57,34 +47,25 @@
                             Pastikan kamu memiliki hak untuk membagikannya.
                         </p>
                     </div>
-
                 </div>
 
-                <div class="right-section">
-
+                <div class="kanan">
                     <div class="detail-memori">
-
                         <h3>Detail memori</h3>
-
-                        <label for="description">
-                            Deskripsi memori *
-                        </label>
+                        <label for="description">Deskripsi memori *</label>
 
                         <textarea name="description" id="deskripsiMemori" maxlength="120"
                             placeholder="Ceritakan momenmu"></textarea>
 
                         <div class="description-info">
                             <span>Ceritakan momenmu, maksimal 120 karakter.</span>
-                            <span id="charCount">0 / 120</span>
+                            <span id="charCount"></span>
                         </div>
                         <p id="descWarning" hidden></p>
 
                         <div class="tag-section">
-
                             <label>Tag</label>
-                            <p>
-                                Pilih satu atau lebih tag agar memori mudah ditemukan.
-                            </p>
+                            <p>Pilih satu atau lebih tag agar memori mudah ditemukan.</p>
 
                             <div class="selected-tags" id="selectedTags">
                                 <span class="tag-placeholder">Tag terpilih akan ditampilkan disini</span>
@@ -103,136 +84,15 @@
                                 <p id="tagWarning" hidden></p>
                             </div>
                         </div>
-
                         <span class="required-note">* Wajib diisi</span>
-
                     </div>
 
                     <div class="form-buttons">
-                        <button type="submit" id="submitPhoto">
-                            Unggah memori
-                        </button>
+                        <button type="submit" id="submitPhoto">Unggah memori</button>
                     </div>
-
                 </div>
-
             </main>
-
         </form>
     </div>
 </body>
-
-<script>
-const uploadInput = document.getElementById('uploadPhoto');
-const previewImage = document.getElementById('previewImage');
-const previewText = document.getElementById('previewText');
-const fileName = document.getElementById('fileName');
-const description = document.getElementById('deskripsiMemori');
-const charCount = document.getElementById('charCount');
-const checkboxes = document.querySelectorAll('input[name="tagIds"]');
-const chosenTagContainer = document.getElementById('checkedTags');
-const holder = document.querySelector('.tag-placeholder');
-const tagWarning = document.getElementById('tagWarning');
-const editForm = document.getElementById('uploadForm');
-
-uploadInput.addEventListener('change', function () {
-    const file = this.files[0];
-    previewImage.hidden = !file;
-    previewText.hidden = !!file;
-    fileName.textContent = file ? file.name : '';
-    if (file) previewImage.src = URL.createObjectURL(file);
-});
-
-description.addEventListener('input', function () { 
-    charCount.textContent = this.value.length + ' / 120'; 
-    if (this.value.length >= 120) { 
-        charCount.classList.add('limit-reached'); 
-    } 
-    else { 
-        charCount.classList.remove('limit-reached'); 
-    } 
-});
-
-function tampilkanWarning(pesan) {
-    tagWarning.textContent = pesan;
-    tagWarning.hidden = false;
-}
-
-function sembunyikanWarning() {
-    tagWarning.textContent = '';
-    tagWarning.hidden = true;
-}
-
-function tagTerpilih() {
-    return Array.from(checkboxes).filter(cb => cb.checked);
-}
-
-function tampilkanTagTerpilih() {
-    const chosen = tagTerpilih();
-    chosenTagContainer.innerHTML = '';
-    holder.hidden = chosen.length > 0;
-
-    chosen.forEach(cb => {
-        const singleTag = document.createElement('span');
-        singleTag.classList.add('singleTagChosen');
-        singleTag.textContent = cb.nextElementSibling.textContent;
-        chosenTagContainer.appendChild(singleTag);
-    });
-}
-
-checkboxes.forEach(checkbox => {
-    checkbox.addEventListener('change', function () {
-        if (tagTerpilih().length > 3) {
-            this.checked = false;
-            tampilkanWarning('Hanya boleh memilih maksimal 3 tag');
-        } else {
-            sembunyikanWarning();
-        }
-        tampilkanTagTerpilih();
-    });
-});
-
-const descWarning = document.getElementById('descWarning');
-
-description.addEventListener('input', () => {
-    if (description.value.trim()) descWarning.hidden = true;
-});
-
-editForm.addEventListener('submit', function (event) {
-    const fotoKosong = !uploadInput.files.length;
-    const descKosong = !description.value.trim();
-    const tagKosong = tagTerpilih().length < 1;
-    const warningFoto = document.getElementById('fileWarning');
-
-    warningFoto.textContent = 'Pilih foto terlebih dahulu';
-    warningFoto.hidden = !fotoKosong;
-    descWarning.textContent = 'Deskripsi tidak boleh kosong';
-    descWarning.hidden = !descKosong;
-    tampilkanWarning(tagKosong ? 'Harus memilih minimal 1 tag' : '');
-
-    if (fotoKosong || descKosong || tagKosong) event.preventDefault();
-});
-
-tampilkanTagTerpilih();
-const fileWarning = document.getElementById('fileWarning');
-const MAX_SIZE = 10 * 1024 * 1024; // 10 MB
-
-uploadInput.addEventListener('change', function () {
-    let file = this.files[0];
-    fileWarning.hidden = true;
-
-    if (file && file.size > MAX_SIZE) {
-        fileWarning.textContent = 'Ukuran foto maksimal 10 MB';
-        fileWarning.hidden = false;
-        this.value = ''; // batalkan file yang dipilih
-        file = null;
-    }
-
-    previewImage.hidden = !file;
-    previewText.hidden = !!file;
-    fileName.textContent = file ? file.name : '';
-    if (file) previewImage.src = URL.createObjectURL(file);
-});
-</script>
-
 </html>
