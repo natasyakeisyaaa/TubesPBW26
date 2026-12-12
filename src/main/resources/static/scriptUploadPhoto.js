@@ -22,8 +22,9 @@ const MAX_SIZE = 10 * 1024 * 1024;
 uploadInput.addEventListener('change', function () {
     let file = this.files[0];
 
+    document.querySelectorAll('.server-error').forEach(el => el.remove());
     fileWarning.hidden = true;
-
+    
     if (file && file.size > MAX_SIZE) {
         fileWarning.textContent = 'Ukuran foto maksimal 10 MB';
         fileWarning.hidden = false;
@@ -53,6 +54,7 @@ function hitungKarakter() {
 description.addEventListener('input', hitungKarakter);
 
 description.addEventListener('input', () => {
+    document.querySelectorAll('.server-error').forEach(el => el.remove());
     if (description.value.trim()) {
         descWarning.hidden = true;
     }
@@ -86,6 +88,7 @@ function tampilkanTagTerpilih() {
 
 checkboxes.forEach(checkbox => {
     checkbox.addEventListener('change', function () {
+        document.querySelectorAll('.server-error').forEach(el => el.remove());
         if (tagTerpilih().length > 3) {
             this.checked = false;
             tampilkanWarning('Hanya boleh memilih maksimal 3 tag');
