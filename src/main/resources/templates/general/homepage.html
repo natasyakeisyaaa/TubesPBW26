@@ -3,6 +3,7 @@
     <head>
         <title>Homepage Memorie</title>
         <link rel="stylesheet" th:href="@{/styles.css}">
+        <script th:src="@{/scriptHomepage.js}" defer></script>
     </head>
     <body>
        
@@ -47,7 +48,47 @@
                 <img th:src="@{/assets/content/bagikan.png}">
             </div>
         </div>
-        
+
+        <div id="slideshow-intro">
+            <h2>Intip bagaimana kami menyajikannya</h2>
+            <p>Beberapa contoh memori tanpa deskripsi</p>   
+        </div>
+
+        <div class="slideshow-credits">
+            <div id="pic">
+                <button id="prev-slideshow" type="button">&#10094;</button>
+                <div class="slideshow">
+                    <div id="gambar-1" class="slideshow-pic active">
+                        <img src="assets\content\images (9).jpg">
+                    </div>
+                    <div id="gambar-2" class="slideshow-pic">
+                        <img src="assets\content\images (10).jpg">
+                    </div>
+                    <div id="gambar-3" class="slideshow-pic">
+                        <img src="assets\content\images (11).jpg">
+                    </div>
+                </div>
+                <button id="next-slideshow" type="button">&#10095;</button>
+            </div>
+            <div class="credits">
+                <h2>Dibuat oleh : </h2>
+                <ul>
+                    <li>
+                        Vilya Anggi Salvina - 6182301036
+                    </li>
+                    <li>
+                        Natasya Keisya Hartono - 6182401036
+                    </li>
+                    <li>
+                        Vincent Theopillus Hartono - 6182401044
+                    </li>
+                    <li>
+                        Felice Owen - 6182401045
+                    </li>
+                </ul>
+                <p>Untuk Tugas Besar Mata Kuliah Pemrograman Berbasis Web 2026</p>
+            </div>
+        </div>        
         
     </body>
 </html>
