@@ -21,8 +21,7 @@
         <h1>Bagikan cerita visualmu</h1>
         <p class="note">Unggah sebuah momen dan temukan orang yang terinspirasi olehnya.</p>
 
-        <form id="uploadForm" th:action="@{/user/upload}" method="post" enctype="multipart/form-data">
-
+        <form id="uploadForm" th:action="@{/user/upload}" th:object="${uploadForm}" method="post" enctype="multipart/form-data">
             <main>
                 <div class="kiri">
                     <div class="pilih-memori">
@@ -34,11 +33,13 @@
                         <p id="fileName"></p>
                         <div class="upload-area">
                             <label for="uploadPhoto" class="upload-button">Pilih memori lain</label>
-                            <input type="file" name="file" id="uploadPhoto" accept="image/jpeg,image/png" hidden>
-                            <span>JPG atau PNG, maksimal 10 MB</span>
+                            <input type="file" name="file" id="uploadPhoto" accept="image/jpeg,image/png,image/webp" hidden>
+                            <span>JPG, JPEG, PNG, atau WEBP, maksimal 10 MB</span>
                         </div>
-                            <p id="fileWarning" hidden></p>
-                    </div>
+                            <p id="fileWarning" hidden></p>  
+                            <p class="server-error" th:errors="*{file}"></p>
+                            <p class="server-error" th:if="${error}" th:text="${error}"></p> 
+                        </div>
 
                     <div class="share-info">
                         <h4>Dibagikan ke komunitas</h4>
@@ -52,9 +53,9 @@
                 <div class="kanan">
                     <div class="detail-memori">
                         <h3>Detail memori</h3>
-                        <label for="description">Deskripsi memori *</label>
+                        <label for="deskripsiMemori">Deskripsi memori *</label>
 
-                        <textarea name="description" id="deskripsiMemori" maxlength="120"
+                        <textarea th:field="*{description}" id="deskripsiMemori" maxlength="120"
                             placeholder="Ceritakan momenmu"></textarea>
 
                         <div class="description-info">
@@ -62,6 +63,7 @@
                             <span id="charCount"></span>
                         </div>
                         <p id="descWarning" hidden></p>
+                        <p class="server-error" th:errors="*{description}"></p>
 
                         <div class="tag-section">
                             <label>Tag</label>
@@ -77,11 +79,12 @@
                                 <input type="text" id="searchTag" placeholder="Cari tag">
                                 <div class="tag-list">
                                     <label class="tag-option" th:each="tag : ${tags}">
-                                        <input type="checkbox" name="tagIds" th:value="${tag.id}">
+                                        <input type="checkbox" name="tagIds" th:value="${tag.id}" th:checked="${uploadForm.tagIds != null && uploadForm.tagIds.contains(tag.id)}">
                                         <span th:text="${tag.name}"></span>
                                     </label>
                                 </div>
                                 <p id="tagWarning" hidden></p>
+                                <p class="server-error" th:errors="*{tagIds}"></p>
                             </div>
                         </div>
                         <span class="required-note">* Wajib diisi</span>

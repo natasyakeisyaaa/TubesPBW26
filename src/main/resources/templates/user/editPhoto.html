@@ -48,7 +48,7 @@
         <h1>Edit memori</h1>
         <p class="note">Perbarui memori, deskripsi, atau tag kapan saja.</p>
 
-        <form th:action="@{/user/gallery/{id}/edit(id=${image.id})}" method="post" enctype="multipart/form-data">
+        <form th:action="@{/user/gallery/{id}/edit(id=${image.id})}" th:object="${editForm}" method="post" enctype="multipart/form-data">
             <main>
                 <div class="kiri">
 
@@ -61,10 +61,12 @@
                         <p id="fileName" th:text="${image.imagePath}">Nama file</p>
                         <div class="upload-area">
                             <label for="uploadPhoto" class="upload-button">Ganti memori</label>
-                            <input type="file" name="file" id="uploadPhoto" accept=".jpg,.png" hidden>
-                            <span>JPG atau PNG, maksimal 10 MB</span>
+                            <input type="file" name="file" id="uploadPhoto" accept="image/jpeg,image/png,image/webp" hidden>
+                            <span>JPG, JPEG, PNG, atau WEBP, maksimal 10 MB</span>
                         </div>
                         <p id="fileWarning" hidden></p>
+                        <p class="server-error" th:errors="*{file}"></p>
+                        <p class="server-error" th:if="${error}" th:text="${error}"></p> 
                     </div>
 
                     <div class="share-info">
@@ -90,6 +92,7 @@
                             <span id="charCount"></span>
                         </div>
                         <p id="descWarning" hidden></p>
+                        <p class="server-error" th:errors="*{description}"></p>
 
                         <div class="tag-section">
                             <label>Tag</label>
@@ -113,6 +116,7 @@
                                     </label>
                                 </div>
                                 <p id="tagWarning" hidden></p>
+                                <p class="server-error" th:errors="*{tagIds}"></p>
                             </div>
                         </div>
                         <span class="required-note">* Wajib diisi</span>
