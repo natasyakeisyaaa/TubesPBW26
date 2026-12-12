@@ -27,6 +27,9 @@ public class WebConfig implements WebMvcConfigurer {
             .addPathPatterns("/user/uploads/**", "/login", "/signup");
     }
 
+    /**
+     * Method untuk handle semua foto-foto yg akan diupload. akan membuat folder baru jika belom ada di server
+     */
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         Path uploadPath = Paths.get(uploadDir).toAbsolutePath().normalize();

@@ -80,6 +80,15 @@ public class ImageRepository {
             .optional();
     }
 
+    /**
+     * Method untuk mencari galeri dengan filter dinamis (keyword/userid/tags/limit offset (paging))
+     * @param keyword
+     * @param tagIds
+     * @param ownerUserId
+     * @param limit
+     * @param offset
+     * @return semua image yg memenuhi kondisi tersebut
+     */
     public List<ImageView> findGallery(String keyword, List<Long> tagIds, Long ownerUserId, int limit, int offset) {
         Filter filter = buildFilter(keyword, tagIds, ownerUserId);
         String sql = "SELECT i.id, i.user_id, u.username, u.full_name, i.description, i.image_path, i.uploaded_at FROM Images i JOIN Users u ON i.user_id = u.id " + filter.where() + " ORDER BY i.uploaded_at DESC, i.id DESC LIMIT :limit OFFSET :offset";
@@ -92,6 +101,13 @@ public class ImageRepository {
             .list();
     }
 
+    /**
+     * Method untuk menghitung jumlah foto-foto dengan filter
+     * @param keyword
+     * @param tagIds
+     * @param ownerUserId
+     * @return jumlah foto
+     */
     public Long countGallery(String keyword, List<Long> tagIds, Long ownerUserId) {
         Filter filter = buildFilter(keyword, tagIds, ownerUserId);
         String sql = "SELECT COUNT(*) FROM Images i " + filter.where();
@@ -102,6 +118,11 @@ public class ImageRepository {
             .single();
     }
 
+    /**
+     * Method untuk mengambil tags dari setiap gambar (list)
+     * @param imageIds
+     * @return map berisi list of tags untuk setiap image id
+     */
     public Map<Long, List<Tag>> findTagsByImageId(List<Long> imageIds) {
         if (imageIds == null || imageIds.isEmpty()) return Map.of();
 
@@ -121,6 +142,13 @@ public class ImageRepository {
         return tags;
     }
     
+    /**
+     * Method helper untuk generate where dan params sesuai filter, auto skip kalau null
+     * @param keyword
+     * @param tagIds
+     * @param ownerUserId
+     * @return Filter (Where dan params)
+     */
     private Filter buildFilter(String keyword, List<Long> tagIds, Long ownerUserId) {
         List<String> conditions = new ArrayList<>();
         Map<String, Object> params = new HashMap<>();
@@ -156,6 +184,11 @@ public class ImageRepository {
         return new Filter(where, params);
     }
 
+    /**
+     * Method untuk mengambil semua image path yang dimiliki user tertentu
+     * @param userId
+     * @return list of string berisi image path
+     */
     public List<String> findImagePathsByUserId(Long userId) {
         return db.sql("SELECT image_path FROM Images WHERE user_id = :userId")
             .param("userId", userId)

@@ -12,6 +12,9 @@ import jakarta.servlet.http.HttpSession;
 
 @Component 
 public class AuthInterceptor implements HandlerInterceptor {
+    /**
+     * Method untuk handle akses semua endpoint
+     */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String path = request.getRequestURI();

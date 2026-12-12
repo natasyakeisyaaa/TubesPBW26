@@ -18,6 +18,10 @@ import jakarta.servlet.http.HttpSession;
 @Aspect
 @Component
 public class AuthorizationAspect {
+    /**
+     * Dijalankan sebelum pemanggilan method endpoint apapun yang memiliki RequiredRole, untuk mengecek validitas dan role token
+     * @param requiredRole
+     */
     @Before(value = "@annotation(requiredRole)", argNames = "requiredRole")
     public void authorize(RequiredRole requiredRole) {
         if (!(RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes attrs)) {

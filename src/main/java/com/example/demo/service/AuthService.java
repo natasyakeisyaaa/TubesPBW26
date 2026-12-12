@@ -16,6 +16,14 @@ public class AuthService {
     private final PasswordEncoder bcrypt;
     private final UserRepository db;
 
+    /**
+     * Method untuk melakukan registrasi user
+     * @param username
+     * @param fullname
+     * @param password
+     * @param confirmPassword
+     * @return objek User hasil registrasi
+     */
     public User register(String username, String fullname, String password, String confirmPassword) {
         // Validasi & Normalisasi String
         username = username.trim();
@@ -47,6 +55,12 @@ public class AuthService {
         return newUser;
     }
 
+    /**
+     * Method untuk melakukan login (untuk admin & user biasa)
+     * @param username
+     * @param password
+     * @return objek User yang melakukan login
+     */
     public User login(String username, String password) {
         // Validasi & Normalisasi String
         username = username.trim();
@@ -62,6 +76,11 @@ public class AuthService {
         return user;
     }
 
+    /**
+     * Method untuk melakukan searching terhadap user dengan id spesifik
+     * @param id
+     * @return objek User yang dicari, error jika tidak ditemukan
+     */
     public User search(Long id) {
         // Cari user dari db, throw error jika tidak ditemukan
         User user = db.findById(id).orElseThrow(() -> new IllegalArgumentException("User tidak ditemukan"));

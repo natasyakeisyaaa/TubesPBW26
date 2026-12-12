@@ -30,10 +30,20 @@ public class ImageService {
     private final TagRepository tagRepository;
     private final FileStorageService fileService;
 
+    /**
+     * Method untuk mendapatkan semua tag
+     * @return list of tags
+     */
     public List<Tag> getAllTags() {
         return tagRepository.findAll();
     }
 
+    /**
+     * Method transaksional untuk upload foto. penyimpanan database dilakukan sebelum penyimpanan foto ke folder uploads, rollback jika ada error di bagian manapun
+     * @param sessionUser
+     * @param form
+     * @return id image yang baru
+     */
     @Transactional 
     public long uploadImage(SessionUser sessionUser, ImageUploadForm form) {
         if (sessionUser == null) throw new IllegalArgumentException("User belum login");
@@ -58,6 +68,14 @@ public class ImageService {
         return imageId;
     }
 
+    /**
+     * Method untuk rendering galeri dengan filter di page tertentu
+     * @param keyword
+     * @param tagIds
+     * @param ownerUserId
+     * @param page
+     * @return PageResult untuk gambar
+     */
     public PageResult<ImageView> getGallery(String keyword, List<Long> tagIds, Long ownerUserId, int page) {
         long totalItems = imageRepository.countGallery(keyword, tagIds, ownerUserId);
         int totalPages = Math.max(1, (int) Math.ceil((double) totalItems / PAGE_SIZE));
@@ -81,6 +99,12 @@ public class ImageService {
         return new PageResult<>(images, safePage, PAGE_SIZE, totalItems, totalPages);
     }
 
+    /**
+     * Method untuk mendapatkan objek image berdasarkan imageid yang ingin di edit. Method juga mengecek jika image itu dimiliki orang yang login atau tidak
+     * @param imageId
+     * @param sessionUser
+     * @return ImageView (objek image dengan semua keterangannya)
+     */
     public ImageView getImgForEdit(Long imageId, SessionUser sessionUser) {
         Image image = findOwnedImage(imageId, sessionUser);
         List<Tag> tags = tagRepository.findByImageId(imageId);
@@ -97,6 +121,12 @@ public class ImageService {
         return imageView;
     }
 
+    /**
+     * Method transaksional untuk update image dengan logika hampir sama dengan upload
+     * @param imageId
+     * @param sessionUser
+     * @param form
+     */
     @Transactional 
     public void updateImage(Long imageId, SessionUser sessionUser, ImageEditForm form) {
         // Ambil gambar yang ingin di update
@@ -132,6 +162,11 @@ public class ImageService {
         }
     }
 
+    /**
+     * Method transaksional untuk menghapus image, dihapus dari database terlebih dahulu lalu dari folder uploads
+     * @param imageId
+     * @param sessionUser
+     */
     @Transactional 
     public void deleteImage(Long imageId, SessionUser sessionUser) {
         if (sessionUser == null) throw new IllegalArgumentException("User belum login");

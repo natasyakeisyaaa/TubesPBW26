@@ -21,6 +21,14 @@ public class UserService {
     private final ImageRepository imageRepository;
     private final FileStorageService fileStorageService;
 
+    /**
+     * Method untuk render list user sesuai filter dan page
+     * @param keyword
+     * @param sortBy
+     * @param dir
+     * @param page
+     * @return PageResult berisi userview
+     */
     public PageResult<UserView> getUserPage(String keyword, String sortBy, String dir, int page) {
         long totalItems = userRepository.countUsers(keyword);
         int totalPages = Math.max(1, (int) Math.ceil((double) totalItems / PAGE_SIZE));
@@ -35,14 +43,26 @@ public class UserService {
         return new PageResult<>(users, safePage, PAGE_SIZE, totalItems, totalPages);
     }
 
+    /**
+     * Method untuk menghitung jumlah user terdaftar
+     * @return jumlah user
+     */
     public long countAllUsers() {
         return userRepository.countUsers(null);
     }
 
+    /**
+     * Method untuk menghitung jumlah gambar
+     * @return jumlah gambar
+     */
     public long countAllImages() {
         return imageRepository.countGallery(null, null, null);
     }
 
+    /**
+     * Method transaksional untuk menghapus user. User akan dihapus dari database terlebih dahulu, lalu semua foto di folder uploads akan dihapus 1 per 1 juga
+     * @param id
+     */
     @Transactional
     public void deleteUser(Long id) {
         if (id == null) throw new IllegalArgumentException("ID User tidak valid");

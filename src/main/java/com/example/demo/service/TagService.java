@@ -20,6 +20,13 @@ public class TagService {
 
     private final TagRepository tagRepository;
 
+    /**
+     * Method untuk merender semua tag sesuai filter dalam page tertentu
+     * @param keyword
+     * @param dir
+     * @param page
+     * @return PageResult berisi tag
+     */
     public PageResult<TagView> getTagPage(String keyword, String dir, int page) {
         long totalItems = tagRepository.countTags(keyword);
         int totalPages = Math.max(1, (int) Math.ceil((double) totalItems / PAGE_SIZE));
@@ -32,6 +39,10 @@ public class TagService {
         return new PageResult<>(tags, safePage, PAGE_SIZE, totalItems, totalPages);
     }
 
+    /**
+     * Method untuk mendapatkan statistik tag untuk semua tag yang sudah pernah digunakan untuk memori. tinggi bar didefinisikan disini menggunakan proporsi terhadap tag dengan memori terbanyak
+     * @return list of TagView
+     */
     public List<TagView> getStats() {
         List<TagView> usedTags = tagRepository.countMemoriesPerTag();
 
@@ -46,10 +57,19 @@ public class TagService {
         return usedTags;
     }
 
+    /**
+     * Method untuk menghitung semua jumlah tag yg terdaftar
+     * @return jumlah tag
+     */
     public long countAllTags() {
         return tagRepository.countTags(null);
     }
 
+    /**
+     * Method untuk mendaftarkan nama tag baru yang harus unik
+     * @param nama
+     * @return id tag yang baru
+     */
     public long createTag(String nama) {
         if (nama == null || nama.isBlank()) throw new IllegalArgumentException("Nama tag wajib diisi");
 
@@ -65,6 +85,10 @@ public class TagService {
         }
     }
 
+    /**
+     * Method untuk menghapus tag yang terdaftar. Otomatis unbind semua foto foto yang menggunakan tag ini
+     * @param id
+     */
     public void deleteTag(Long id) {
         if (id == null) throw new IllegalArgumentException("ID Tag tidak valid");
         int deleted = tagRepository.deleteById(id);

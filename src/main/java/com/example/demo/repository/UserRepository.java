@@ -60,6 +60,15 @@ public class UserRepository {
         return userId;
     }
 
+    /**
+     * Method untuk mencari user dengan filter dan ordering tertentu. admin di exclude dari pencarian
+     * @param keyword
+     * @param sortBy
+     * @param dir
+     * @param limit
+     * @param offset
+     * @return list of users, atau kosong jika tidak ditemukan
+     */
     public List<UserView> findUsers(String keyword, String sortBy, String dir, int limit, int offset) {
         Map<String, Object> params = new HashMap<>();
         String where = "WHERE u.role = 'USER' "; // filter admin
@@ -87,6 +96,11 @@ public class UserRepository {
             .list();
     }
 
+    /**
+     * Method untuk menghitung jumlah user yang terdaftar
+     * @param keyword
+     * @return long jumlah user
+     */
     public long countUsers(String keyword) {
         Map<String, Object> params = new HashMap<>();
         String where = "WHERE u.role = 'USER' ";
@@ -102,6 +116,11 @@ public class UserRepository {
             .single();
     }
 
+    /**
+     * Method untuk delete user yang ada
+     * @param id
+     * @return jumlah baris db yang diganti (kalo 0 artinya tidak ada yg di delete/error)
+     */
     public int deleteById(Long id) {
         return db.sql("DELETE FROM Users WHERE id = :id AND role = 'USER'")
             .param("id", id)

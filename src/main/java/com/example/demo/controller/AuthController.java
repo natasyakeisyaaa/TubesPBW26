@@ -33,7 +33,7 @@ public class AuthController {
     
     @PostMapping("/signup")
     public String signup(@Valid @ModelAttribute("registerForm") RegisterForm form, BindingResult res, HttpSession session, Model model) {
-        if (res.hasErrors()) return "general/signup";
+        if (res.hasErrors()) return "general/signup"; // ulangi jika ada error saat submit
 
         try {
             User newUser = authService.register(form.getUsername(), form.getFullName(), form.getPassword(), form.getConfirmPassword());
@@ -43,7 +43,7 @@ public class AuthController {
             return "general/signup";
         }
 
-        return "redirect:/user/dashboard";
+        return "redirect:/user/dashboard"; // semua signup itu untuk user
     }
     
     @GetMapping("/login")
@@ -54,12 +54,13 @@ public class AuthController {
     
     @PostMapping("/login")
     public String login(@Valid @ModelAttribute("loginForm") LoginForm form, BindingResult res, HttpSession session, Model model) {
-        if (res.hasErrors()) return "general/login";
+        if (res.hasErrors()) return "general/login"; // ulangi jika ada error
 
         try {
             User user = authService.login(form.getUsername(), form.getPassword());
             saveSession(session, user);
 
+            // Routing sesuai role
             if (user.getRole() == Role.ADMIN) {
                 return "redirect:/admin/pengguna";
             } else {
@@ -78,7 +79,7 @@ public class AuthController {
         return "redirect:/";
     }
     
-    
+    // helper method untuk save sesi user yang login
     private void saveSession(HttpSession session, User user) {
         SessionUser sessionUser = new SessionUser(
                 user.getId(),

@@ -22,6 +22,10 @@ public class FileStorageService {
 
     private final Path uploadRoot;
 
+    /**
+     * Method untuk memuat folder baru sesuai path yg diberikan di application properties
+     * @param uploadDir
+     */
     public FileStorageService(@Value("${app.upload.dir}") String uploadDir) {
         this.uploadRoot = Paths.get(uploadDir).toAbsolutePath().normalize();
         try {
@@ -31,6 +35,11 @@ public class FileStorageService {
         }
     }
 
+    /**
+     * Method untuk melakukan saving file (foto)
+     * @param file
+     * @param filename
+     */
     public void save(MultipartFile file, String filename) {
         Path target = resolveSafePath(filename);
         try(InputStream in = file.getInputStream()) {
@@ -41,6 +50,10 @@ public class FileStorageService {
         }
     }
 
+    /**
+     * Method untuk menghapus file/foto dari folder uploads
+     * @param filename
+     */
     public void delete(String filename) {
         if (filename == null || filename.isBlank()) return;
         Path target = resolveSafePath(filename);
@@ -52,6 +65,11 @@ public class FileStorageService {
         }
     }
 
+    /**
+     * Method untuk validasi tipe file (harus foto), cek magicbytes juga, jika lolos diberikan id unik 
+     * @param file
+     * @return string (idunik.extension)
+     */
     public String prepareFileName(MultipartFile file) {
         if (file == null || file.isEmpty()) throw new IllegalArgumentException("File gambar tidak ditemukan");
         if (file.getSize() > MAX_FILE_SIZE) throw new IllegalArgumentException("Ukuran gambar maksimal 10 MB");
@@ -80,6 +98,11 @@ public class FileStorageService {
         return UUID.randomUUID() + "." + detectedExt;
     }
 
+    /**
+     * Method helper untuk normalisasi file path
+     * @param fileName
+     * @return Path yang sudah di normalize
+     */
     private Path resolveSafePath(String fileName) {
         if (fileName == null || fileName.isBlank()) throw new IllegalArgumentException("Filename tidak boleh kosong");
 
@@ -89,6 +112,11 @@ public class FileStorageService {
         return target;
     }
 
+    /**
+     * Method helper untuk validasi magic bytes
+     * @param bytes
+     * @return string berupa extension yang dikenal, null jika bukan bertipe yg di support
+     */
     private String detectImageExtension(byte[] bytes) {
         /*
         PNG: 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A
@@ -102,6 +130,13 @@ public class FileStorageService {
         return null;
     }
 
+    /**
+     * Method helper untuk membandingkan bytes
+     * @param bytes
+     * @param offset
+     * @param expected
+     * @return true jika match, false jika tidak
+     */
     private boolean matches(byte[] bytes, int offset, int... expected) {
         if (bytes.length < offset + expected.length)
             return false;
