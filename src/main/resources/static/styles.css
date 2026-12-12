@@ -254,7 +254,7 @@ div.empty-memori {
     }
 }
 
-
+/* for homepage.html */
 .intro {
     display: flex;
     flex-direction: column;
@@ -337,5 +337,41 @@ div.how-to {
             overflow: hidden;
             object-fit: cover;
         }
+    }
+}
+
+#slideshow-intro {
+    margin-left: 40px;
+}
+
+.slideshow-credits {
+    margin: 50px;
+    display: flex;
+    flex-direction: row;
+    gap : 50px;
+    .credits {
+        font-size: 20px;
+    }
+    #pic {
+        display: flex;
+        gap : 20px;
+    }
+    .slideshow-pic {
+        /* default display */
+        display: none; 
+        img {
+            width: 1000px;
+            height: 600px;
+            border-radius: 10px;
+        }
+    }
+    .active {
+        display: block!important;
+    }
+    button {
+        background-color:#FAF9F7;
+        border: none;
+        color: #71756F;
+        font-size: 25px;
     }
 }
